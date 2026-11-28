@@ -1,0 +1,436 @@
+# SSI RAG benchmark source inventory (raw material for building the chatbot benchmark). Created 2026-10-16.
+# Same fields as meta/legal_sources.yaml (status, collected, missing {what, why, possible_fix}, open_questions).
+# Moved here from meta/legal_sources.yaml on 2026-10-16: bsv_faq, cantonal_ak_faq, lexam, lexam_hard,
+# hf_rcds_swiss_leading_decisions, hf_rcds_swiss_misc, hf_voilaj_swiss_caselaw, hf_swiss_law_translations
+# (recovered from the session transcript after a script error; bsv_faq rewritten). bsv_web_faq split from bsv_web.
+# Raw material only: no benchmark questions written yet.
+sources:
+  - id: bsv_faq
+    name: BSV FAQ portal (faq.bsv.admin.ch)
+    status: "collected 2026-10-16"
+    updated: 2026-10-22
+    done: >
+      2026-10-16: the whole FAQ portal, all sections, de/fr/it (1,272 pages). Complete. Raw only, no text
+      extracted.
+    next: >
+      Extract question/answer text when we write benchmark questions.
+    blocked_on: null
+    hosts: [faq.bsv.admin.ch]
+    access_method: sitemap.xml (Drupal simple_sitemap, 1,327 URLs) + HTML pages
+    endpoints:
+      sitemap: https://faq.bsv.admin.ch/sitemap.xml
+    collectors: [collectors/bsv_faq.py]
+    formats: [html]
+    languages: [de, fr, it]
+    licence: Bund general terms; INTERNAL USE ONLY
+    terms_url: https://www.admin.ch/de/rechtliches
+    update_frequency: irregular (sitemap changefreq daily)
+    verified: true
+    verified_date: 2026-10-16
+    notes: robots.txt only blocks Drupal admin/system paths. No impressum page (/de/impressum is 404).
+    collected:
+      files: "1,272 HTML pages (de 428 / fr 426 / it 418), 51 MB, raw/bsv_faq/<lang>/...; every de/fr/it URL of the
+        sitemap, all sections (AHV, IV, EL, BV and 3rd pillar, BV reform, international, EO, family allowances,
+        caregiving, child and youth funding, media literacy, Ukraine); section in the manifest title"
+    missing:
+      - what: "English pages"
+        why: "Out of scope (de/fr/it only)."
+      - what: "First-inventory notes of this entry"
+        why: "Lost on 2026-10-16 when the entry was moved from legal_sources.yaml (script error); rewritten from current facts."
+    open_questions: []
+
+  - id: bsv_web_faq
+    name: BSV website (www.bsv.admin.ch) – FAQ pages
+    status: "collected 2026-10-16"
+    updated: 2026-10-22
+    done: >
+      2026-10-16: the FAQ pages on bsv.admin.ch (5 pages; the AHV/IV FAQ exists in German only). Complete.
+      Raw only.
+    next: >
+      Extract text when we write benchmark questions.
+    blocked_on: null
+    hosts: [www.bsv.admin.ch]
+    access_method: Nuxt HTML pages; language versions from /sitemap/<lang>.xml (no hreflang links on the pages)
+    collectors: [collectors/bsv_faq.py]
+    formats: [html]
+    languages: [de, fr, it]
+    licence: Bund general terms; INTERNAL USE ONLY
+    terms_url: https://www.admin.ch/de/rechtliches
+    collected:
+      files: "5 HTML pages, 1.2 MB, raw/bsv_web/<lang>/: faq-ahv (de), faq-invalidenversicherung (de), general FAQ
+        haeufig-gestellte-fragen / questions-et-reponses / domande-e-risposte"
+    missing:
+      - what: "fr/it versions of the AHV and IV FAQ pages"
+        why: "They exist in German only (not in /sitemap/fr.xml or /sitemap/it.xml)."
+    open_questions: []
+
+  - id: cantonal_ak_faq
+    name: Cantonal compensation office FAQ pages (candidates)
+    status: "skipped (user decision 2026-10-16: not now)"
+    updated: 2026-10-22
+    done: >
+      Candidates listed only; skipped (your decision 2026-10-16). Nothing collected.
+    next: >
+      Nothing planned.
+    blocked_on: Open question 7 (optional extras).
+    hosts: [www.svazurich.ch, www.caisseavsvaud.ch, www.sva-ag.ch]
+    access_method: TBD (HTML crawl)
+    formats: [html]
+    languages: [de, fr]
+    est_volume: {files: unknown, size: small}
+    licence: unknown – check each site's terms
+    verified: false
+    verified_date: 2026-10-15
+    notes: Not contacted. Further candidates www.zas.admin.ch, www.aeis.ch, www.sfbvg.ch.
+    missing:
+      - what: "Everything: no site contacted yet"
+        why: "Candidates only; which cantons to cover is undecided and each site's terms are unknown."
+        possible_fix: "Decide cantons, then inventory."
+    open_questions:
+      - Which cantons should we cover?
+
+  - id: ebv_exams
+    name: Past final exams, federal diploma Expertin/Experte für berufliche Vorsorge (Pensionsversicherungsexperte)
+    status: "collected 2026-10-16"
+    updated: 2026-10-22
+    done: >
+      2026-10-16: past exams 2021-2025 with attachments, de/fr (no Italian). Complete for what is published;
+      no model answers are published. Raw only.
+    next: >
+      Use as question material when writing the benchmark.
+    blocked_on: null
+    hosts: [www.expertebv.ch]
+    access_method: archive page per language lists the PDFs (/<lang>/ausbildung/Archiv)
+    endpoints:
+      de: https://www.expertebv.ch/de/ausbildung/Archiv
+      fr: https://www.expertebv.ch/fr/ausbildung/Archiv
+      it: https://www.expertebv.ch/it/ausbildung/Archiv
+    collectors: [collectors/ebv_exams.py]
+    formats: [pdf]
+    languages: [de, fr]
+    publisher: Verein EBV (members SKPE and SAV); preparation course at ZHAW
+    licence: "No reuse terms found; INTERNAL USE ONLY"
+    update_frequency: one exam per year
+    verified: true
+    verified_date: 2026-10-16
+    collected:
+      files: "18 distinct PDFs, 20 MB, raw/ebv_exams/<lang>/: exams 2021-2025 in de and fr, plus attachments
+        (2023: AHV 21 and BVG reform; 2024: BSV bulletins Nr. 162 and 163)"
+      structure: "Case studies (e.g. 2025: actuarial report for a collective foundation; 2021: balance sheet, IAS 19,
+        merger, current topics); points per question, maximum answer length; case material in annexes."
+    missing:
+      - what: "Answers / model solutions"
+        why: "Not published: the PDFs contain questions and case material only (checked all 2021-2025 papers)."
+        possible_fix: "Draft answers from the corpus and have them reviewed by an expert."
+      - what: "Italian versions"
+        why: "None exist; the Italian page links the de/fr files (9 copies fetched 2026-10-16 into raw/ebv_exams/it/;
+          their manifest records were corrected to the real language)."
+      - what: "Exams before 2021"
+        why: "Not in the archive."
+      - what: "Exam regulations, guidelines, study regulations, thesis list"
+        why: "Not collected: user decision 2026-10-16 (exams only)."
+    open_questions: []
+
+  - id: feas_exams
+    name: Past exams of the Swiss social insurance professional exams (FEAS/FIAS/SVS) – Berufsprüfung (eidg. Fachausweis
+      Sozialversicherungs-Fachfrau/-mann) and höhere Fachprüfung (eidg. Diplom Sozialversicherungsexpertin/-experte)
+    status: "collected 2026-10-22 (downloaded by the user in a browser); 2025 Berufsprüfung extracted, reviewed, in benchmark v2; 2017-2024 as RAG passages"
+    updated: 2026-10-30
+    done: >
+      2026-10-22: the user downloaded the exam zips from the public exam pages (no account needed: an account on the
+      site is only for exam registration) and they were moved into raw/feas_exams/ (collectors/feas_exams.py), nothing
+      fetched by script. Berufsprüfung 2017-2025 in de/fr/it (one zip per year and language) and Diplom 2017-2025 in
+      German: everything the site publishes (checked 2026-10-22: the series start in 2017; the fr/it Diplom pages link
+      no exam series). The second Italian 2018 file was fetched too (same documents as 2018-IT.zip, other file names).
+      Terms of use read 2026-10-22. Every subject comes with questions AND
+      solutions, covering all pillars (AHV, IV, EL, BV) plus UV, KV, ALV, EO/FZ, MV, international social security, law
+      and coordination; the Diplom papers are larger case dossiers with annexes.
+      2026-10-22: Berufsprüfung 2025 (de/fr/it) extracted into question/answer items: de 433, fr 435, it 425 items
+      (10 subjects; KV solutions are scans). A first rule-based extraction was poor (options lost, wrong answers;
+      user feedback) and was replaced: the items were written by Claude agents reading the colour-tagged solution text
+      and the rendered pages (collectors/FEAS_ITEMS.md), then checked mechanically (feas_items_check.py): 0 schema
+      errors; all leftovers explained (column headers split in the PDF text, matching solution tables). The 200
+      choice/true-false items present in all three languages have the same correct answer in each language.
+      2026-10-22: review (user found items that were only instructions): every item checked for being answerable from
+      its prompt; 101 items fixed (fill-ins and templates with ____ gaps, follow-ups with the earlier exam text), no
+      exam text lost (feas_items_lost.py); logs in benchmark/feas_items/<lang>/2025/review.md. These items are
+      benchmark v1 (benchmark/v1/CHANGES.md).
+      2026-10-23: grading scale (BP-2026_Notenschluessel.pdf: grade 4 = 60% of a paper's points) and exam regulations
+      (pass: overall grade >= 4.0, at most two parts below 4.0, none below 3.0) downloaded to raw/feas_exams/fachausweis/docs/.
+      2026-10-23: benchmark v2 = v1 plus the exam points of each item (every paper adds up to its exam total; two Italian
+      misprints corrected, benchmark/weights.py).
+      2026-10-28: the user hand-graded 23 answers of the Opus run against the official solutions; the Haiku 5.5 grader
+      agreed on 17 and was too strict on 6. Solutions and marking notes were usable as grading keys; some solutions
+      allow several answers without saying so clearly, and a few questions have correct answers outside the solution
+      (benchmark/grading_checks/).
+      2026-10-30: Berufsprüfung 2017-2024 (de/fr/it) turned into retrieval passages for the past-exam RAG
+      (collectors/feas_past.py, user request): each subject's solution paper as tagged text (red solution lines where
+      the paper has them, 2020 onwards mostly; older papers print the solution in black after "Lösungsvorschlag"), cut
+      into one passage per task: 2,834 passages (de 941, fr 948, it 945) in
+      text/feas_exams/fachausweis/past_passages.jsonl, coverage in past_index.json. Used by bot/sources/past_exams.py.
+    next: >
+      Past-exam RAG measured on the 100-item sample (see STATUS.md). For a larger benchmark: other years 2017-2024, same procedure (feas_parse.py <year>, agents
+      per FEAS_ITEMS.md including the review, feas_items_check.py and feas_items_lost.py); older layouts not checked.
+      Diplom exams not extracted. KV 2025 solutions need OCR if wanted.
+    blocked_on: null
+    hosts: [www.feas-fias-svs.ch]
+    access_method: >
+      Exam pages link one zip per year and language directly (wp-content/uploads/sites/6/...); no login needed.
+      robots.txt allows everything with Crawl-delay 10.
+    endpoints:   # past exam series are on the "Dokumente" pages; /de/prufungen/ and /de/prufungen-diplom/ only list dates
+      berufspruefung_series_de: https://www.feas-fias-svs.ch/de/examen-professionnel/dates-de-lexamen/
+      berufspruefung_series_fr: https://www.feas-fias-svs.ch/examen-professionnel/dates-de-lexamen/
+      berufspruefung_series_it: https://www.feas-fias-svs.ch/it/esame-professionale/dates-de-lexamen/
+      diplom_series_de: https://www.feas-fias-svs.ch/de/examen-professionnel/examens/
+      diplom_pages_fr_it_no_series: [https://www.feas-fias-svs.ch/examen-professionnel/examens/, https://www.feas-fias-svs.ch/it/esame-professionale/examens/]
+      terms_of_use: https://www.feas-fias-svs.ch/de/nutzungsbedingungen/
+      legal_notice: https://www.feas-fias-svs.ch/de/rechtliches-und-datenshutz/
+    collectors: [collectors/feas_exams.py]
+    formats: [zip of pdf]
+    languages: [de, fr, it]   # Berufsprüfung; Diplom series published in de only
+    licence: >
+      Terms of use (read 2026-10-22, generic text, partly French): copyright belongs to the site owner ("Portail AIS") or
+      the named rights holders; reproducing any element needs prior written consent. Storing for internal use is
+      fine; INTERNAL USE ONLY, never republish (like the AHV/IV leaflets).
+    terms_url: https://www.feas-fias-svs.ch/de/nutzungsbedingungen/
+    update_frequency: one exam per year (2025 series published 2026)
+    verified: true
+    verified_date: 2026-10-22
+    notes: >
+      Covers the basics of all Swiss social insurances, so all three pillars, at practitioner level, with official
+      solutions: probably the best benchmark material so far. Subject files per year: 1 AHV (with pension tables),
+      2 IV, 3 UV, 4 KV, 5 BV, 6a international social security, 7 ALV, 8a EO/FZ, 8b MV, 9a law, 9b coordination, 10a EL.
+      Answers are tied to the law of the exam year (amounts, AHV 21 from 2024).
+      Extraction (2025): the solution PDFs repeat the paper and print the solution in red. feas_parse.py writes every
+      line tagged by colour (Q black, A red, X ticked row, M mixed with red parts marked); agents structure the items
+      (question, context, all options in printed order, correct, official answer, marking notes, points only where
+      printed, issues) and look at rendered pages (feas_render.py) for ticks and tables, which the text layer often
+      lacks. Items: benchmark/feas_items/<lang>/2025/items/<subject>.json; all items with series metadata in
+      items.jsonl; checker findings in check.json. Item numbering differs slightly between languages in a few
+      subjects (e.g. "1-a" vs "1.1"). Agents flagged doubtful spots in `issues` (e.g. printing slips in official
+      solutions, solution contradicting the case text, one unreadable tick in fr eo_fz 9-d).
+    collected:
+      files: "36 zips, 783 MB, raw/feas_exams/<fachausweis|diplom>/<lang>/: Berufsprüfung de/fr/it 9 each (2017-2025),
+        Diplom de 9 (2017-2025, 35-177 PDFs per zip)"
+      provenance: "Downloaded by the user 2026-10-22; manifest url = direct file link from the series pages (all 36,
+        `feas_exams.py relabel`); retrieved_at = download time."
+    missing:
+      - what: "Diplom in French and Italian"
+        why: "Not published: the fr/it Diplom document pages link no exam series (checked 2026-10-22); the Diplom
+          exam takes place in Zurich."
+      - what: "Second Italian 2018 file (2018-IT_V2.zip, wp-content/uploads/sites/6/2025/05/)"
+        why: "The Italian page links two 2018 files; the user downloaded 2018-IT.zip (2025/01) only. Not downloaded."
+        possible_fix: "Download it if it differs (one request)."
+      - what: "Health insurance (KV) solutions 2025, all languages"
+        why: "Scans without a text layer; not a pillar subject. Needs OCR if wanted."
+      - what: "RAG passages missing for: BV 2024 (de/fr/it), de 2017 ALV and EL, fr 2017 AHV/IV/UV/KV/BV, it 2018 EL,
+          it 2022 Recht"
+        why: "BV 2024 solutions are scans without a text layer; the others have no solution paper in the zip (2017 fr
+          zip has 7 subjects only; it 2018 EL and it 2022 Recht only without solutions)."
+        possible_fix: "OCR for BV 2024."
+      - what: "Items for other years (2017-2024) and the Diplom"
+        why: "Only 2025 Berufsprüfung extracted so far (user request 2026-10-22)."
+      - what: "Exams before 2017"
+        why: "Not on the site (all series pages start in 2017, checked 2026-10-22)."
+      - what: "Exam regulations, guides, notices, results statistics"
+        why: "Linked on the same pages; not exam material, not collected."
+    duplicates:
+      - "fachausweis/it/2018-IT_V2.zip = 2018-IT.zip (same PDFs, renamed); the parser skips the V2 zip."
+      - "Some 2025 zips contain the same PDF twice ('- Copie', fr 6a solutions twice): skipped by content hash."
+    incidents:
+      - "The Berufsprüfung 2017 German zip (2017-DE_V2.zip) was in the Diplom download folder; filed under fachausweis/de
+        (its files are named 'AHV BP 2017 ...', and the same link is on the Berufsprüfung page)."
+    open_questions: []
+
+  - id: lexam
+    name: LEXam benchmark (LEXam-Benchmark/LEXam)
+    status: "collected 2026-10-16 (full dataset, pinned sha 31e57ae3)"
+    updated: 2026-10-22
+    done: >
+      2026-10-16: full dataset at a pinned commit. Not filtered yet (~102 social-insurance items expected).
+    next: >
+      Select the social-insurance/pension questions and record the count.
+    blocked_on: null
+    hosts: [huggingface.co, datasets-server.huggingface.co, github.com, api.github.com]
+    access_method: HF datasets-server API (info/statistics/rows/filter) or parquet download via huggingface.co resolve URLs
+    endpoints:
+      - https://huggingface.co/api/datasets/LEXam-Benchmark/LEXam
+      - https://datasets-server.huggingface.co/filter?dataset=LEXam-Benchmark/LEXam&config=open_question&split=test&where="course"='Sozialversicherungsrecht'
+      - https://huggingface.co/datasets/LEXam-Benchmark/LEXam/tree/main
+    formats: [parquet]
+    languages: [de, en]
+    est_volume: {files: 6, size: 6.6 MB parquet, rows: 7537}
+    licence: CC-BY-4.0 (data); Apache-2.0 (code, GitHub)
+    terms_url: https://huggingface.co/datasets/LEXam-Benchmark/LEXam
+    update_frequency: irregular (last commit 2026-05-21, sha 31e57ae)
+    verified: true
+    verified_date: 2026-10-15
+    notes: >
+      Configs open_question (test 2541, dev 300), mcq_4/8/16/32_choices (1655/1463/1028/550; same questions recast, not additive).
+      Social insurance: course Sozialversicherungsrecht = 91 open test + 5 open dev + 6 MCQ (de only, exam years 2017-2023).
+      Keyword hits add ~36-45 Steuerrecht/Unternehmenssteuerrecht MCQs on pension/3a taxation and ~15-30 incidental open questions
+      (MCQ keyword count covered 1555/1655 rows due to HTTP 429). Paper arXiv:2505.12864 (ICLR 2026). Pin the commit sha.
+    collected:
+      files: "8 files, 6.4 MB: README, eval.yaml, open_question test/dev, mcq_4/8/16/32 parquet; raw/lexam/31e57ae3/.
+        collectors/hf_datasets.py. Not filtered yet (social-insurance subset to be selected when processing)."
+    missing:
+      - what: "Exact keyword count for MCQs"
+        why: "HF datasets-server returned HTTP 429; 1,555 of 1,655 MCQ rows were checked."
+        possible_fix: "Download the parquet files instead of the API."
+      - what: "French and Italian questions"
+        why: "LEXam is German and English only."
+      - what: "Up-to-date law"
+        why: "Exam years 2017-2023 predate AHV 21 and the BVG reform; answers may be superseded."
+        possible_fix: "Record the exam year per question."
+    open_questions:
+      - Include tax-of-pensions MCQs (Steuerrecht) as seeds? Needs manual triage.
+      - Questions from 2017-2023 exams may reflect superseded law (AHV 21, BVG reform). Record exam year.
+
+  - id: lexam_hard
+    name: LEXam-hard (joelniklaus/LEXam-hard)
+    status: "collected 2026-10-16 (full dataset, pinned sha 003e0806)"
+    updated: 2026-10-22
+    done: >
+      2026-10-16: full dataset at a pinned commit. 17 social-insurance items (a subset of LEXam), not yet
+      extracted.
+    next: >
+      Select them together with LEXam.
+    blocked_on: null
+    hosts: [huggingface.co]
+    access_method: HF parquet
+    endpoints: [https://huggingface.co/datasets/joelniklaus/LEXam-hard]
+    formats: [parquet]
+    languages: [de, en]
+    est_volume: {files: 1, size: 0.9 MB, rows: 518}
+    licence: CC-BY-4.0
+    verified: true
+    verified_date: 2026-10-15
+    notes: Subset of LEXam open_question test; 17 Sozialversicherungsrecht. Use only as difficulty flag.
+    collected:
+      files: "5 files, 1.1 MB: README, eval.yaml, data/test parquet, reproduction/review.md + manifest.json;
+        raw/lexam_hard/003e0806/. collectors/hf_datasets.py"
+    missing:
+      - what: "Additional questions"
+        why: "Subset of LEXam (17 social insurance items); use only as a difficulty flag."
+    open_questions: []
+
+  - id: hf_rcds_swiss_leading_decisions
+    name: rcds/swiss_leading_decisions (BGE leading decisions)
+    status: "sampled 2026-10-16 (100 random social-insurance decisions)"
+    updated: 2026-10-22
+    done: >
+      2026-10-16: random sample of 100 social-insurance leading decisions (+5). Sample only, not the full
+      dataset.
+    next: >
+      Use for Q&A drafting; the full set would come from entscheidsuche (case law, postponed).
+    blocked_on: null
+    hosts: [huggingface.co, datasets-server.huggingface.co]
+    access_method: HF parquet; filter chamber == CH_BGE_007
+    endpoints: [https://huggingface.co/datasets/rcds/swiss_leading_decisions]
+    formats: [parquet]
+    languages: [de, fr, it]
+    est_volume: {size: 170 MB total, rows: "21171 (CH_BGE_007 = 3250)"}
+    licence: CC-BY-SA-4.0
+    update_frequency: static (2023-07-20)
+    verified: true
+    verified_date: 2026-10-15
+    notes: Facts/considerations/rulings pre-split (good for Q&A seeds). Ends ~2022/23; entscheidsuche (case law, postponed) is primary.
+    collected:
+      result: "100 decisions (de 70 / fr 28 / it 2), 1971-2020, 1.9 MB; 45 have no date in the dataset (year only)"
+      files: "100 decisions of chamber CH_BGE_007 (BGE V, social insurance), raw/hf_rcds_swiss_leading_decisions/blocks/;
+        plus 5 from a first /filter attempt (raw/hf_rcds_swiss_leading_decisions/, parent_id ...:sample-20261016)"
+      method: "collectors/hf_caselaw_sample.py: blocks of 100 rows at random offsets (datasets-server /rows), one
+        social-insurance row picked per block, seed 20261016; rows stored as served (JSON) in raw/<source>/blocks/"
+    missing:
+      - what: "Decisions after ~2022/23"
+        why: "Dataset is static (2023-07-20)."
+        possible_fix: "entscheidsuche (case law, postponed) is primary."
+    open_questions:
+      - Is the share-alike licence acceptable for derived benchmark items?
+
+  - id: hf_rcds_swiss_misc
+    name: rcds swiss_* family (swiss_rulings, swiss_doc2doc_ir, swiss_judgment_prediction, swiss_legislation)
+    status: "sampled 2026-10-16 (100 random social-insurance rulings of rcds/swiss_rulings)"
+    updated: 2026-10-22
+    done: >
+      2026-10-16: random sample of 100 social-insurance rulings from rcds/swiss_rulings. Sample only.
+    next: >
+      Use for Q&A drafting; the full set would come from entscheidsuche (case law, postponed).
+    blocked_on: null
+    hosts: [huggingface.co]
+    access_method: HF parquet
+    formats: [parquet]
+    languages: [de, fr, it]
+    est_volume: {size: "rulings 7.6 GB (637k); doc2doc 1.0 GB (141k); legislation 650 MB (36k); sjp ~85k"}
+    licence: CC-BY-SA-4.0
+    update_frequency: static (2023-2024)
+    verified: true
+    verified_date: 2026-10-15
+    notes: law_area labels and cited laws useful to cross-check the case-law filters. swiss_rulings exceeds 5 GB.
+    collected:
+      result: "100 rulings (fr 52 / de 45 / it 3), 2000-2023, 2.7 MB"
+      files: "100 rulings with law_area = Social from rcds/swiss_rulings (637,292 rows), raw/hf_rcds_swiss_misc/blocks/"
+      method: "collectors/hf_caselaw_sample.py: blocks of 100 rows at random offsets (datasets-server /rows), one
+        social-insurance row picked per block, seed 20261016; rows stored as served (JSON) in raw/<source>/blocks/"
+    missing:
+      - what: "swiss_rulings in full"
+        why: "7.6 GB, above the 5 GB stop line; probably only labels needed."
+    open_questions: ["Needed at all given entscheidsuche? Probably only labels."]
+
+  - id: hf_voilaj_swiss_caselaw
+    name: voilaj/swiss-caselaw (opencaselaw.ch)
+    status: "sampled 2026-10-16 (100 random social-insurance decisions)"
+    updated: 2026-10-22
+    done: >
+      2026-10-16: random sample of 100 social-insurance decisions. Sample only (full dataset 8 GB, CC0).
+    next: >
+      Nothing planned beyond the sample.
+    blocked_on: 'Full download: open question 6 (optional extras).'
+    hosts: [huggingface.co, datasets-server.huggingface.co]
+    access_method: HF parquet; filter legal_area
+    endpoints: [https://huggingface.co/datasets/voilaj/swiss-caselaw, https://huggingface.co/datasets/voilaj/swiss-legal-rag-bench]
+    formats: [parquet]
+    languages: [de, fr, it]
+    est_volume: {size: 8.0 GB, rows: 1068608}
+    licence: CC0-1.0 (as declared)
+    update_frequency: daily
+    verified: true
+    verified_date: 2026-10-15
+    notes: legal_area, regeste, abstracts. swiss-legal-rag-bench has 30 Q&A items (CC0).
+    collected:
+      result: "100 decisions (de 69 / fr 26 / it 5), 1998-2026, 1.7 MB; from 1,074 blocks (social insurance ~3% of rows);
+        most frequent: IV 44, UV 16, ALV 11, KV 6, BV 5, AHV 7, EL 5"
+      files: "100 decisions with a social-insurance legal_area (29 de/fr/it values: AHV, IV, EL, BV, UV, KV, ALV,
+        MV, EO, FamZ; liability insurance and 'health care & social security' excluded), raw/hf_voilaj_swiss_caselaw/blocks/"
+      method: "collectors/hf_caselaw_sample.py: blocks of 100 rows at random offsets (datasets-server /rows), one
+        social-insurance row picked per block, seed 20261016; rows stored as served (JSON) in raw/<source>/blocks/"
+    missing:
+      - what: "Full dataset"
+        why: "8 GB, above the 5 GB stop line; filtered subset only if wanted."
+      - what: "Confirmed licence"
+        why: "CC0 is declared by the uploader; validity over upstream sources unconfirmed."
+    open_questions:
+      - Above 5 GB; filtered subset only?
+      - Validity of CC0 claim over upstream sources.
+
+  - id: hf_swiss_law_translations
+    name: joelniklaus/SwissLawTranslations
+    status: not_needed
+    updated: 2026-10-22
+    done: >
+      Checked, not needed; nothing collected.
+    next: >
+      Nothing planned.
+    blocked_on: null
+    hosts: [huggingface.co]
+    formats: [parquet]
+    languages: [de, fr, it, rm, en]
+    est_volume: {size: 894 MB}
+    licence: unspecified on card (source Fedlex)
+    verified: true
+    verified_date: 2026-10-15
+    notes: Duplicates Fedlex; low priority.
+    missing:
+      - what: "Not collected"
+        why: "Duplicates Fedlex; no licence on the card."
+    open_questions: []

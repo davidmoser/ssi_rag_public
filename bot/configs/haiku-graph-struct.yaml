@@ -1,0 +1,11 @@
+# Frozen once a run has used it: change only by copying to <name>-v2.yaml (see bot/pipeline.py).
+description: Haiku 5.5 with passages chosen from the structure graph (phase 4 step 1, bot/sources/graph.py), no
+  search over passage text. One Haiku call (low effort) names entry articles and heading keywords; seeds = those
+  articles + articles whose headings match; personalized PageRank (alpha 0.7) over the citation and next-article edges valid in the exam
+  year picks 20 Fedlex articles and 5 directive / OAK / leaflet passages (Claude Code on the subscription).
+model: claudecode/haiku
+model_args: {effort: medium}
+system_prompt: exam
+steps:
+  - graph_rag: {k_fedlex: 20, k_other: 5, alpha: 0.7, w_next: 1.0}
+  - generate

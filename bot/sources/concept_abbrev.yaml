@@ -1,0 +1,33 @@
+# Abbreviations written out before embedding phrases (concept graph, abbreviation variant; bot/sources/concept_graph.py).
+# Act abbreviations (IVG, KVG, BVV2 ...) come from the act titles in index/law.sqlite and are not listed here.
+# "BV" is the Federal Constitution in the law texts (an act), not berufliche Vorsorge.
+AHV: Alters- und Hinterlassenenversicherung
+IV: Invalidenversicherung
+EL: Ergänzungsleistungen
+UV: Unfallversicherung
+ALV: Arbeitslosenversicherung
+EO: Erwerbsersatzordnung
+KV: Krankenversicherung
+MV: Militärversicherung
+OKP: obligatorische Krankenpflegeversicherung
+FamZ: Familienzulagen
+ÜL: Überbrückungsleistungen
+IK: individuelles Konto
+RAV: regionales Arbeitsvermittlungszentrum
+BSV: Bundesamt für Sozialversicherungen
+BAG: Bundesamt für Gesundheit
+SECO: Staatssekretariat für Wirtschaft
+SUVA: Schweizerische Unfallversicherungsanstalt
+ZAS: Zentrale Ausgleichsstelle
+EDI: Eidgenössisches Departement des Innern
+EFD: Eidgenössisches Finanzdepartement
+ESTV: Eidgenössische Steuerverwaltung
+FINMA: Eidgenössische Finanzmarktaufsicht
+BFS: Bundesamt für Statistik
+SSA: Sozialversicherungsabkommen
+VO: Verordnung
+EU: Europäische Union
+EG: Europäische Gemeinschaft
+EWG: Europäische Wirtschaftsgemeinschaft
+EFTA: Europäische Freihandelsassoziation
+EWR: Europäischer Wirtschaftsraum

@@ -1,0 +1,14 @@
+# Frozen once a run has used it: change only by copying to <name>-v2.yaml (see bot/pipeline.py).
+description: Haiku 5.5 with passages chosen from the concept graph (phase 4 step 2, bot/sources/concept_query.py),
+  built as in HippoRAG 2 from triples Haiku extracted from German Fedlex passages since 2017 (without OR and ZGB).
+  The question is embedded (Qwen3-Embedding-8B via Nebius) and matched to the triples; one Haiku call (low effort)
+  keeps the fitting ones among the top 5; personalized PageRank (damping 0.5) from their phrases and, weakly, the
+  question's nearest passages, over relation, passage-phrase and synonym edges (abbreviations written out, threshold
+  0.8), picks 20 Fedlex articles valid in the exam year. No directives, OAK or leaflets (Claude Code on the
+  subscription).
+model: claudecode/haiku
+model_args: {effort: medium}
+system_prompt: exam
+steps:
+  - concept_rag: {k_fedlex: 20, syn: syn_abbr, th: 0.8}
+  - generate

@@ -1,0 +1,10 @@
+# Frozen once a run has used it: change only by copying to <name>-v2.yaml (see bot/pipeline.py).
+description: Phase 6 diagnosis, development items only. haiku-dense-rag with the articles cited (with their act) in
+  the item's official solution put first among the passages, uncut (perfect retrieval of what the solution cites);
+  the dense search fills the rest as before (20 Fedlex articles + 5 other passages). Never on test items.
+model: claudecode/haiku
+model_args: {effort: medium}
+system_prompt: exam
+steps:
+  - dense_rag: {k_fedlex: 20, k_other: 5, gold: true}
+  - generate

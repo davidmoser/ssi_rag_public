@@ -1,0 +1,13 @@
+# Frozen once a run has used it: change only by copying to <name>-v2.yaml (see bot/pipeline.py).
+description: Haiku 5.5 with passages of our law corpus before the question, found by BM25 and semantic similarity
+  together and reranked by Haiku (phase 5 step 5). The search of haiku-hybrid-rag (one Haiku call, low effort, writes
+  terms and likely articles; BM25 lists and the question's nearest passages via Qwen3-Embedding-8B, RRF with the
+  semantic list weighted 2) picks 50 Fedlex articles; one more Haiku call (low effort) ranks them and the first 20 go
+  into the prompt, with the hybrid search's 5 directive / OAK / leaflet passages (not reranked), valid in the exam
+  year (Claude Code on the subscription).
+model: claudecode/haiku
+model_args: {effort: medium}
+system_prompt: exam
+steps:
+  - hybrid_rerank: {k_fedlex: 20, k_other: 5, n_cands: 50}
+  - generate

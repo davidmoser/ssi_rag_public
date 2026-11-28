@@ -1,0 +1,10 @@
+# Frozen once a run has used it: change only by copying to <name>-v2.yaml (see bot/pipeline.py).
+description: Opus 5.5 with opencaselaw lookups and a hard rule in the system prompt to look up every cited article
+  with get_law (law in force at the exam date) and search for the right provision when the text does not fit. Only
+  get_law, search_laws, search_practice and get_practice are offered, through the local relay (bot/mcp_relay.py, which passes
+  plain-text results; no attest_response).
+model: claudecode/opus
+model_args: {effort: medium, mcp: "https://mcp.opencaselaw.ch", mcp_tools: "get_law,search_laws,search_practice,get_practice"}
+system_prompt: exam-cite-check
+steps:
+  - generate

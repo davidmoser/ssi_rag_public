@@ -1,0 +1,8 @@
+# Frozen once a run has used it: change only by copying to <name>-v2.yaml (see bot/pipeline.py).
+description: Haiku 5.5 from memory, then the EL rules in Z3 (bot/logic/el) check the draft; revised only on a finding.
+model: claudecode/haiku
+model_args: {effort: medium}
+system_prompt: exam
+steps:
+  - generate
+  - logic_check: {domain: el}

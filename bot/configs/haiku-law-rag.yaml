@@ -1,0 +1,10 @@
+# Frozen once a run has used it: change only by copying to <name>-v2.yaml (see bot/pipeline.py).
+description: Haiku 5.5 with passages of our law corpus before the question (phase 3 RAG). One Haiku call (low effort)
+  writes search terms and likely articles; 20 Fedlex articles (BM25 on question and terms, named articles and their
+  neighbours, RRF) and 5 directive / OAK / leaflet passages, valid in the exam year (Claude Code on the subscription).
+model: claudecode/haiku
+model_args: {effort: medium}
+system_prompt: exam
+steps:
+  - law_rag: {k_fedlex: 20, k_other: 5, near: 2}
+  - generate

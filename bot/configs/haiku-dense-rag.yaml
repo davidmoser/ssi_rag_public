@@ -1,0 +1,11 @@
+# Frozen once a run has used it: change only by copying to <name>-v2.yaml (see bot/pipeline.py).
+description: Haiku 5.5 with passages of our law corpus before the question, found by semantic similarity alone (phase
+  5 dense RAG). The question is embedded (Qwen3-Embedding-8B via Nebius); the 20 nearest Fedlex articles and the 5
+  nearest directive / OAK / leaflet passages, valid in the exam year, one per reference. No model call before the
+  answer, no BM25 (Claude Code on the subscription).
+model: claudecode/haiku
+model_args: {effort: medium}
+system_prompt: exam
+steps:
+  - dense_rag: {k_fedlex: 20, k_other: 5}
+  - generate

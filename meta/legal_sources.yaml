@@ -1,0 +1,851 @@
+# SSI RAG source inventory: legislation, guidance, case law, fund registers. Created 2026-10-15
+# as meta/sources.yaml, renamed 2026-10-16. Benchmark material (FAQs, exams, LEXam, case-law samples) moved to
+# meta/benchmark_sources.yaml on 2026-10-16. Individual pension funds (incl. the Auffangeinrichtung and the collective/3a
+# candidates, formerly here) are in meta/pension_funds.yaml.
+# User-Agent: SSI-RAG-corpus/0.1 (+<contact from SSI_RAG_CONTACT>)
+#
+# Fields per source:
+#   id, name, hosts, access_method, endpoints, formats, languages, licence, terms_url, update_frequency
+#   status:      candidate (not contacted) | inventoried (checked, nothing downloaded) | not_needed | skipped | postponed | collecting | collected
+#   updated:     date the four fields below were last revised
+#   done:        free text: what we did with the source so far, and whether we have all of it
+#   next:        free text: the next planned step (or 'Nothing planned')
+#   blocked_on:  the open question / decision we are waiting on, or null
+#   est_volume:  first estimate, before collecting (kept for reference)
+#   collected:   what is in raw/ and text/ (counts from the manifest), only once collection ran
+#   missing:     list of {what, why, possible_fix}: everything in scope that was NOT collected, and why
+#   collections: sub-collections of a large source (each with its own collected/missing)
+#   open_questions: decisions needed from the user
+sources:
+  - id: fedlex
+    name: Fedlex – federal legislation, all historical consolidations, BBl dispatches
+    status: collected, 2026-10-15 (seed list + additions approved 2026-10-15); 15 acts added 2026-11-10
+    updated: 2026-11-10
+    done: >
+      2026-10-15: all historical consolidations of the 181 acts in meta/fedlex_acts.yaml (seed list +
+      approved additions), de/fr/it, plus dispatches of amending acts from ~1999. Text and article JSON extracted.
+      2026-11-10 (phase 3): added AVIG, AVIV, EOG, EOV (+ EOV 1959), FamZG, FamZV, FLG, FLV, MVV, VVG, KVG, KVV,
+      GgV (repealed 2022) and GgV-EDI, all versions. Parser: annexes of XML acts are now parsed; in PDFs a footnote
+      number fused to the article number ("Art. 28160") is split off. Passages: index/passages/fedlex.jsonl
+      (bot/corpus/passages.py). Complete for that act list; gaps: old consolidations Fedlex has no file for,
+      dispatches before 1999, a few 2012 PDFs without usable text (the version before runs on in the passages).
+    next: >
+      Nothing planned. Re-run fedlex.py plan + fetch later to pick up new consolidations; new acts:
+      `fedlex.py plan <short,...>` plans only those.
+    blocked_on: 'Dispatches before 1999: open question 7 (ask BSV / Federal Archives, or accept the gap).'
+    hosts: [fedlex.data.admin.ch, www.fedlex.admin.ch]
+    access_method: >
+      SPARQL (JOLux) on fedlex.data.admin.ch/sparqlendpoint for metadata; files from
+      www.fedlex.admin.ch/filestore/... (fedlex.data.admin.ch robots.txt disallows /filestore/*; same path on www is allowed).
+    endpoints:
+      sparql: https://fedlex.data.admin.ch/sparqlendpoint
+      files: "https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/<cc>/<yyyymmdd>/<lang>/<fmt>/<file>"
+    formats: [xml (Akoma Ntoso, from ~2021), html (from ~2021), pdf-a, doc/docx]
+    languages: [de, fr, it]
+    licence: "Official texts not protected by copyright (Art. 5 URG). SR is not the legally binding version (AS is)."
+    terms_url: null   # Fedlex terms-of-use page not yet checked
+    update_frequency: consolidations several times a year per act; SPARQL data daily
+    verified: true
+    verified_date: 2026-10-15
+    act_list: meta/fedlex_acts.yaml   # 181 acts; one consolidated act (cc) per entry, incl. predecessors
+    collectors:
+      - collectors/fedlex.py plan|fetch                    # consolidations -> meta/fedlex_plan.jsonl, raw/fedlex/cc/
+      - collectors/fedlex_dispatches.py plan|relabel|fetch # dispatches -> meta/fedlex_dispatches_plan.jsonl, raw/fedlex/fga/
+      - collectors/fedlex_parse.py [--force]               # article JSON / dispatch text -> text/fedlex/
+      - collectors/fedlex_summary.py                       # per-collection counts used below
+    collected:   # totals, 2026-10-15
+      files: 2953   # 2,647 consolidation files + 306 dispatch files
+      raw_size: "~1.46 GB (1.2 GB consolidations, 231 MB dispatches)"
+      text: "2,953 JSON files in text/fedlex/, 1.7 GB; 0 parse failures"
+      integrity: "check_manifest.py 2026-10-15: 0 missing files, 0 sha256 mismatches, 0 records without text"
+      slot: "one consolidation (version in force from a date) x one language"
+
+    collections:
+      seed_acts:
+        acts: [BV, ATSG, ATSV, AHVG, AHVV, IVG, IVV, ELG, ELG-1965, ELV, BVG, BVV1, BVV1-1983, BVV2, BVV3, WEFV, FZG, FZV, UVG]
+        collected: {acts: 19, slots: 1959, files: 1229, xml: 324, pdf_a: 905, size: 468 MB}
+        missing:
+          - what: "700 past slots without any file (681 before 2000, mostly AHVG/AHVV/IVG/IVV/ELG-1965/ELV/BVV2; 19 after 2000)"
+            why: "Fedlex lists the consolidation in its metadata but has no file in any format for it."
+            possible_fix: "Reconstruct from the base act plus the amending acts (AS, eli/oc) in force at that date."
+          - what: "30 future slots (announced consolidations, e.g. AHVG 2034/2066, BVG 2027-09-26, BVV2 2030)"
+            why: "Not yet published as files. Re-running fedlex.py plan + fetch picks them up."
+          - what: "Exact article structure for pre-2021 consolidations"
+            why: "XML/HTML only exist from ~2021; older ones are PDF-A, split into articles by a heuristic
+              (margin notes and footnotes stay in the article text)."
+          - what: "Marked-up cross-references"
+            why: "References in the XML body are plain text; extracted by regex (collectors/citations.py).
+              Only footnote refs (AS/BBl/SR) are marked up."
+          - what: "Citations by full act name, article lists and ranges (all collections)"
+            why: "citations.py only resolves abbreviations. 'Artikel 123 des Zivilgesetzbuches' or 'Bundesgesetz vom
+              25. Juni 1982 über die berufliche ...' get no act; in 'Artikel 30d, 30e und 83a' and '22–22b' only the
+              first article is captured."
+            possible_fix: "Extend citations.py (full-title map from Fedlex titles, list/range expansion) and re-parse with --force."
+
+      added_acts:
+        approved: 2026-10-15
+        acts: [VFV, RV-AHV, RV-1952, HVA, HVI, HV-1972, ASV, SFV, SFV1-1984, UVV, MVG, MVG-1949, ÜLG, ÜLV, BVV-ALV]
+        collected: {acts: 15, slots: 609, files: 370, xml: 135, pdf_a: 235, size: 85 MB}
+        missing:
+          - what: "Predecessor acts RV 1952, HV 1972 (aids in special cases), SFV 1 1984, MVG 1949: no file at all"
+            why: "Fedlex has metadata for their consolidations but no files."
+            possible_fix: "Original texts in the AS (Amtliche Sammlung) scans, if needed."
+          - what: "230 past slots without any file (224 before 2000), 9 future slots"
+            why: "Same as seed_acts."
+
+      partial_acts:
+        approved: 2026-10-15
+        note: "Whole acts collected (Fedlex has no per-article files); only the scope articles are in scope."
+        acts:
+          ZGB: "Art. 122-124e (pension splitting on divorce)"
+          OR: "Art. 331-331f (staff pension provision, WEF pledge/withdrawal)"
+          DBG: "taxation of pillar 2/3a contributions and benefits"
+          BdBSt-1940: "predecessor of DBG (federal tax until 1994)"
+          StHG: "taxation of pillar 2/3a contributions and benefits"
+        collected: {acts: 5, slots: 855, files: 510, xml: 144, pdf_a: 366, size: 542 MB}
+        missing:
+          - what: "BdBSt 1940 (30 consolidations): no file at all"
+            why: "Fedlex has metadata only. Federal tax treatment of pensions before 1995 is therefore missing."
+            possible_fix: "AS scans, if pre-1995 tax questions matter."
+          - what: "345 past slots without any file (329 before 2000)"
+            why: "Same as seed_acts (ZGB and OR have many early versions without files)."
+
+      eu_efta_coordination:
+        acts: [FZA, VO883/2004, VO987/2009, VO1408/71, VO574/72, EFTA]
+        note: "EFTA added 2026-10-15; only Annex K and its Appendix 2 (social security) are in scope."
+        collected: {acts: 6, slots: 363, files: 168, xml: 18, pdf_a: 150, size: 137 MB}
+        missing:
+          - what: "195 past slots without any file (177 before 2000; mostly old EFTA Convention states)"
+            why: "No file on Fedlex. Annex K only exists since the 2001 Vaduz revision (in force 2002), so the
+              pre-2002 EFTA gaps do not matter for social security."
+          - what: "Annex II FZA as amended by Joint Committee decisions, separately"
+            why: "Annex II is part of the FZA consolidation; no separate Fedlex act."
+
+      bilateral_agreements:
+        approved: 2026-10-15
+        sr_range: "0.831.109.* (excluding 0.831.109.268.*, the EU regulations)"
+        note: "136 entries: agreements (SSA-*) and administrative arrangements (VV-*), incl. replaced older agreements."
+        collected: {acts: 136, slots: 576, files: 370, xml: 348, pdf_a: 22, size: 25 MB}
+        missing:
+          - what: "21 old agreements/arrangements with no file at all"
+            detail: "VV-136.13-1967 (DE), SSA-172.1-1952 + VV-172.12-1953 (BE), SSA-314.1-1954, SSA-314.11-1962,
+              VV-314.12-1955 (DK), VV-332.12-1960, VV-332.21-1971 (ES), SSA-336.1-1968, VV-336.11-1979 (US),
+              SSA-349.1-1949, SSA-349.10-1949, SSA-349.12-1957, SSA-349.13-1958, SSA-349.101-1953 (FR),
+              SSA-514.1-1965, VV-514.12-1967 (LI), SSA-654.11-1994 (PT), SSA-714.1-1954 (SE),
+              SSA-741.1-1959, VV-741.12-1959 (CS)"
+            why: "Fedlex has metadata only. Most were replaced by later agreements that are collected."
+          - what: "206 past slots without any file (200 before 2000)"
+            why: "Same as seed_acts."
+          - what: "Agreements with EU/EFTA states are superseded by FZA/EFTA coordination but kept for history."
+            why: "Not a gap; noted so they are not treated as current law."
+
+      dispatches:
+        criteria: >
+          Dispatch (BBl, resource-type 23) linked via cc <- impact <- amending act <- project <- event.
+          core = amends a seed act, coordination act or bilateral agreement, or the German title concerns pensions/social
+          security. Acts marked partial or dispatch_rule: title (added acts) only count via the title.
+        collected: {dispatches: 102, files: 306, size: 231 MB, core_for_bilateral_agreements: 17}
+        manual_core: "NFA 2001 (fga/2002/316, EL financing), approved 2026-10-15 (CORE_OVERRIDE in fedlex_dispatches.py)"
+        missing:
+          - what: "All dispatches before ~1999 (e.g. AHVG 1946, IVG 1958, ELG 1964, BVG 1975, FZG 1992, 10th AHV revision,
+              and approvals of the older bilateral agreements)"
+            why: "Fedlex only links projects from ~1999. Older BBl scans live at
+              www.amtsdruckschriften.bar.admin.ch/viewOrigDoc.do, which robots.txt disallows."
+            possible_fix: "Ask the Federal Archives or BSV for permission. The BSV archive copies (BVG 1975, FZG 1992,
+              WEF 1992) are on backend.bsv.admin.ch, whose robots.txt disallows everything (checked 2026-10-15)."
+          - what: "Dispatches for ordinances"
+            why: "Federal Council ordinances have no dispatch. BSV explanatory reports (Erläuterungen) are not BBl type 23
+              and were not searched (some are in bsv_vollzug, e.g. EL Erläuterungen)."
+          - what: "127 incidental dispatches (planned, not fetched)"
+            detail: "30 only amend BV (popular initiatives, fiscal regime); 87 amend ZGB/OR/DBG/StHG for other
+              reasons (company law, tax reforms); 7 amend MVG incidentally (army, civil protection); 2 EFTA; 1 ÜLG (Covid-19 act)."
+            why: "Not about pensions. `fedlex_dispatches.py fetch --all` would fetch them."
+    open_questions:
+      - Pre-1999 dispatches: accept the gap, use the BSV archive copies, or ask the Federal Archives?
+      - Reconstruct missing old consolidations from AS amending acts (later)?
+
+  # ---- Administrative guidance ----
+  - id: bsv_vollzug
+    name: BSV Vollzug – Weisungen, Kreisschreiben, Rundschreiben, Nachträge, Mitteilungen (AHV/IV/EL/BV/ATSG/INT)
+    status: collected, 2026-10-15
+    updated: 2026-11-10
+    done: >
+      2026-10-15: every version of every document in the 35 in-scope folders, de/fr/it where published. Text
+      extracted (7 scans have no text layer). Complete for those folders. AHI-Praxis/ZAK archive not collected.
+      2026-11-10: split into passages by Rz where a document has them, else by page (index/passages/bsv_vollzug.jsonl,
+      bot/corpus/passages.py); "Nachträge" folders left out (their Rz are in the next consolidated version). No
+      structured (HTML/XML) edition exists online: the site offers PDF only (checked 2026-11-10).
+    next: >
+      Nothing planned. Possible later: OCR the 7 scans.
+    blocked_on: 'AHI-Praxis/ZAK archive: open question 2.'
+    hosts: [sozialversicherungen.admin.ch]
+    access_method: HTML crawl of server-rendered folder pages (DNN/2sxc); no sitemap (404), HEAD not allowed (405) -> use GET
+    endpoints:
+      folder_listing: "https://sozialversicherungen.admin.ch/{lang}/f/{folderId}"
+      document_page: "https://sozialversicherungen.admin.ch/{lang}/d/{docId}"
+      download: "https://sozialversicherungen.admin.ch/{lang}/d/{docId}/download?version={n}"
+      folder_ids:
+        ahv: {weisungen_beitraege: 5621, weisungen_renten: 5622, weisungen_aufsicht_org: 5623, weisungen_regress: 5624, nachtraege: [5665, 5666, 5667], mitteilungen: 5595, rechtsprechung_beitraege: 5596, rechtsprechung: 5612, andere: 5597, kollektive_bewilligungen: 5598}
+        iv: {kreisschreiben: 5661, kreisschreiben_archiv: 5664, rundschreiben: 5662, rundschreiben_archiv: 5663, ks_kollektiv: 5659, rs_kollektiv: 5660, weisungen_regress: 5637, info_sachverstaendige: 21287}
+        el: {weisungen: 5638, erlaeuterungen: 5639, nachtraege: 5640, mitteilungen: 5587}
+        bv: {weisungen: 5579, verzeichnisse: 5577, zusammenstellung: 5583, mitteilungen: 5578}
+        atsg: {observationen: 12384}
+        international: {abkommenstexte: 5616, beschluesse: 5617}
+        uel: {weisungen: 17490}
+        optional_large: {ahi_praxis_zak_archiv: 5613}
+    formats: [pdf]
+    languages: [de, fr, it]   # it partial (~30-80% depending on folder)
+    est_volume:
+      files: "~5800 (all versions x languages, excl. AHI/ZAK archive); +~270 for AHI/ZAK archive"
+      size: "~2.8 GB excl. archive; AHI-Praxis/ZAK archive 1944-2019 adds ~2 GB per language (scans, up to 33 MB each)"
+    licence: "Bund general terms: public, no rights transferred, reproduction needs prior written consent; possibly Art. 5 URG (official texts) - unconfirmed"
+    terms_url: https://www.admin.ch/de/rechtliches
+    update_frequency: continuous; heavy batches around 1 January and mid-year; version numbers per document
+    verified: true
+    verified_date: 2026-10-15
+    notes: >
+      Full version history inline per document (version no., change date, doc no. e.g. 318.104.01,
+      size, available languages, title incl. "Gültig ab/Stand"). valid_to must be derived from the next
+      version. Language chosen via URL path prefix (?lang= ignored on download). Content-Disposition gives
+      filename. Folder pages are large (up to 2 MB HTML) because all versions are inlined.
+      BVG bulletins are folder 5578 here (see bsv_bvg_mitteilungen).
+    collector: collectors/bsv_vollzug.py plan|fetch; text via collectors/guidance_parse.py
+    collected:
+      files: 5432   # 2,249 de, 2,239 fr, 944 it; 2.8 GB raw, 479 MB text; 0 failures
+      documents: "1,266 documents, all versions (124 documents have more than one version)"
+      by_type: {directive: 2270, circular: 1823, bulletin: 1336, treaty: 3}
+      by_area_files: {ahv: 2512, iv: 1835, el: 518, bv: 367, int: 120, all_rechtsprechung: 44, atsg: 21, ul: 15}
+      folders: "35 folders (list in FOLDERS in collectors/bsv_vollzug.py), incl. BVG bulletins (5578)"
+      validity: "valid_from from 'Stand'/'Gültig ab' in the version title (2,618 files); valid_to = next version's
+        valid_from - 1 day (2,204 files). Bulletins have only date_published (change date)."
+      dedup: "391 plan rows are documents listed in two folders (380 AHV/EL Mitteilungen, 11 Weisungen); stored once"
+      licence_note: "Bund general terms, INTERNAL USE ONLY"
+    missing:
+      - what: "Italian versions for many documents"
+        why: "BSV publishes Italian for only ~30-80% of documents depending on the folder."
+      - what: "AHI-Praxis/ZAK archive 1944-2019 (~2 GB per language, scans)"
+        why: "Optional; excluded until decided (open question 2)."
+        possible_fix: "Collect folder 5613 if approved."
+      - what: "Folders for ÜL, EO, FamZ, KV/UV"
+        why: "Outside the pension scope; excluded in the first plan (ÜL Weisungen folder 17490 is listed and could be added now that ÜLG is collected)."
+      - what: "Explicit end-of-validity dates"
+        why: "The site only gives each version's start date; valid_to must be derived from the next version."
+      - what: "Clear reuse licence"
+        why: "Bund terms require prior written consent for reproduction; whether Art. 5 URG applies to Weisungen/Kreisschreiben is unconfirmed."
+        possible_fix: "Treat as internal-only (open question 3)."
+      - what: "Folders 5625 (AHV Weisungen Informationssysteme) and 17491 (ÜL Mitteilungen)"
+        why: "Empty on 2026-10-15 (17491 says it only has sub-sections, but none are listed)."
+      - what: "Excluded folders: EESSI technical data exchange (~200 folders), forms (A1/E-forms), tariffs, Spitex,
+          statistics, links, currency conversion rates, IV collective-benefits forms/contracts/information letters,
+          Altersfragen, eGov"
+        why: "Not legal guidance on individual pension entitlements (scope decision 2026-10-15)."
+      - what: "25 'link' entries in EL Mitteilungen"
+        why: "Cross-references to AHV/EL Mitteilungen in folder 5595, which are collected there."
+      - what: "Text of 5 scanned files (12736 'Offerte' de/fr; 6149 Beschluss on Art. 76 VO 1408/71 de/fr/it)"
+        why: "No text layer; no OCR in the pipeline."
+      - what: "Structure by margin number (Randziffer, Rz) inside directives"
+        why: "Text is stored per page only; Rz split is later work (needed to resolve citations like 'Rz. 3012 RWL')."
+      - what: "Readable raw filenames"
+        why: "Server filenames are stored percent-encoded (e.g. utf-8_WVP_205.pdf = 'WVP 5'); titles are in the manifest."
+    open_questions:
+      - Include the AHI-Praxis/ZAK archive (~2 GB per language)? It pushes the total near the 5 GB stop threshold.
+      - Include ÜL, EO, FamZ, KV/UV folders? (currently excluded except ÜL listed)
+      - Do Weisungen/Kreisschreiben count as Art. 5 URG official texts (free reuse)? Treat as internal-only until clarified.
+
+  - id: bsv_bvg_mitteilungen
+    name: Mitteilungen über die berufliche Vorsorge (BSV BVG bulletins, incl. case-law summaries)
+    status: collected via bsv_vollzug (folder 5578), 2026-10-15
+    updated: 2026-10-22
+    done: >
+      Collected completely as part of bsv_vollzug (folder 5578, 2026-10-15), de/fr (no Italian edition exists). Text
+      extracted.
+    next: >
+      Nothing planned.
+    blocked_on: null
+    hosts: [sozialversicherungen.admin.ch]
+    access_method: HTML listing (single folder page) + PDF download
+    endpoints:
+      listing: https://sozialversicherungen.admin.ch/de/f/5578
+      download: "https://sozialversicherungen.admin.ch/{de|fr}/d/{docId}/download"
+    formats: [pdf]
+    languages: [de, fr]   # no Italian edition for any issue (verified on /it/f/5578)
+    est_volume: {files: "336 (168 issues x 2)", size: "~106 MB"}
+    licence: Bund general terms (see bsv_vollzug)
+    terms_url: https://www.admin.ch/de/rechtliches
+    update_frequency: 2-4 issues per year (Nr. 168 on 01.07.2026)
+    verified: true
+    verified_date: 2026-10-15
+    notes: Complete series Nr. 1 (24.10.1986) to Nr. 168 (01.07.2026); one version per issue. Not listed on www.bsv.admin.ch.
+    collected:
+      files: "336 (168 issues x de/fr; no Italian edition exists), part of bsv_vollzug; ids bsv_vollzug:<docId>/v1/<lang>"
+    missing:
+      - what: "Italian edition"
+        why: "No issue (Nr. 1-168) exists in Italian; verified on /it/f/5578."
+    open_questions: []
+
+  - id: bsv_web
+    name: "BSV website – BV archive (its FAQ pages: meta/benchmark_sources.yaml, id bsv_web_faq)"
+    status: "BV archive blocked by robots.txt (2026-10-15); its FAQ pages: see benchmark_sources.yaml"
+    updated: 2026-10-22
+    done: >
+      2026-10-15: nothing collected. The BV archive files (dispatches BVG 1975, FZG 1992, WEF 1992, BVV
+      commentaries) are on backend.bsv.admin.ch, whose robots.txt blocks everything. The FAQ pages were collected in
+      benchmark_sources.yaml.
+    next: >
+      Nothing planned.
+    blocked_on: Open question 8 (ask BSV for copies, or accept the gap).
+    hosts: [www.bsv.admin.ch, backend.bsv.admin.ch]
+    access_method: sitemap (index -> /sitemap/{lang}.xml) + server-rendered Nuxt HTML (__NUXT_DATA__ JSON embedded); attachments via backend fileservice
+    endpoints:
+      sitemap: https://www.bsv.admin.ch/sitemap.xml
+      faq_pages: [https://www.bsv.admin.ch/de/faq-ahv, https://www.bsv.admin.ch/de/faq-invalidenversicherung, https://www.bsv.admin.ch/de/haeufig-gestellte-fragen]
+      bv_archive: https://www.bsv.admin.ch/de/archiv-berufliche-vorsorge
+      files: "https://backend.bsv.admin.ch/fileservice/sdweb-docs-prod-bsvmigch-files/files/..."
+    formats: [html, pdf]
+    languages: [de, fr, it]
+    est_volume: {files: "~10 HTML pages x 3 langs + ~15 archive PDFs", size: "<100 MB"}
+    licence: Bund general terms
+    terms_url: https://www.admin.ch/de/rechtliches
+    update_frequency: irregular
+    verified: true
+    verified_date: 2026-10-15
+    notes: BV archive page has historical interpretive material (BVG dispatch 1975, FZG dispatch 1992, BVV 2 draft commentary 1983, BVV 3 commentary 1985).
+    collected:
+      faq_pages: "5 HTML pages: faq-ahv (de only), faq-invalidenversicherung (de only), haeufig-gestellte-fragen /
+        questions-et-reponses / domande-e-risposte; raw/bsv_web/<lang>/. collectors/bsv_faq.py"
+    missing:
+      - what: "Language coverage of the BV archive PDFs"
+        why: "Not checked in the first inventory."
+        possible_fix: "Check when collecting."
+      - what: "All files of the BV archive page (29 files: dispatches BVG 1975, FZG 1992, WEF 1992; BVV 2 1983 and
+          BVV 3 1985 commentaries; original BVG 1982 text; BSV reports and studies 2003-2008), de/fr/it"
+        why: "Files are served by backend.bsv.admin.ch, whose robots.txt is 'User-agent: * / Disallow: /'
+          (checked 2026-10-15). Listing planned in meta/bsv_web_archive_plan.jsonl; nothing downloaded."
+        possible_fix: "Ask BSV for permission or a copy."
+    open_questions:
+      - Ask BSV for the BV archive files (robots.txt blocks backend.bsv.admin.ch)?
+
+  - id: oak_bv
+    name: OAK BV – Weisungen, Mitteilungen, Tätigkeitsberichte, Bericht finanzielle Lage
+    status: collected, 2026-10-15
+    updated: 2026-10-22
+    done: >
+      2026-10-15: every page in the de/fr/it sitemaps (except jobs/contact), all directives with earlier
+      versions, notices, reports. Complete. Text extracted. 2026-11-10: passages by Rz/section number or page
+      (index/passages/oak_bv.jsonl).
+    next: >
+      Nothing planned.
+    blocked_on: null
+    hosts: [www.oak-bv.admin.ch]
+    access_method: sitemap (index -> /sitemap/{lang}.xml) + server-rendered Nuxt HTML detail pages; PDFs via /dam/
+    endpoints:
+      sitemap: https://www.oak-bv.admin.ch/sitemap.xml
+      listings: [https://www.oak-bv.admin.ch/de/weisungen, https://www.oak-bv.admin.ch/de/mitteilungen, https://www.oak-bv.admin.ch/de/publikationen]
+      detail: "https://www.oak-bv.admin.ch/{lang}/weisungen-w-NN-YYYY | /{lang}/mitteilungen-m-NN-YYYY"
+      pdf: "https://www.oak-bv.admin.ch/dam/{lang}/sd-web/{id}/{filename}.pdf"
+    formats: [pdf, html]
+    languages: [de, fr, it]
+    est_volume: {files: "~120-150 PDFs per language", size: "~30-40 MB per language"}
+    licence: Bund general terms (stated explicitly on /de/rechtliches)
+    terms_url: https://www.oak-bv.admin.ch/de/rechtliches
+    update_frequency: a few directives/notices per year; reports annually in May
+    verified: true
+    verified_date: 2026-10-15
+    notes: >
+      20 current + 3 repealed directives, 15 current + 3 repealed notices; detail pages list "Bisherige Versionen"
+      (e.g. W-03/2014 has 5 versions). No FAQ pages, only FAQ PDFs attached to directives.
+      "Fachrichtlinien" are SKPE documents (made binding by W-03/2014), not OAK.
+    collector: collectors/oak_bv.py plan|fetch; text via collectors/guidance_parse.py
+    collected:
+      files: 621   # 206 de, 210 fr, 205 it; 309 MB raw; all with text (text/oak_bv/)
+      directives: "18 directives (W-xx/yyyy) with all earlier versions and information letters: 164 files"
+      notices: "14 notices (M-xx/yyyy): 66 files"
+      other_pages: "391 files from other pages: financial-situation reports and survey methodology (70 per language,
+        also covers oak_bv_financial_situation), activity reports (publikationen), consultations (anhoerungen),
+        legal bases, expert register, admission forms"
+      licence_note: "Bund general terms, INTERNAL USE ONLY"
+      dedup: "21 files are linked from two pages (detail page + overview); stored once"
+    missing:
+      - what: "SKPE Fachrichtlinien (made binding by OAK W-03/2014)"
+        why: "Published by SKPE on skpe.ch, a new host whose terms were not checked."
+        possible_fix: "Collect if approved (open question 6)."
+      - what: "FAQ pages"
+        why: "OAK has no FAQ pages, only FAQ PDFs attached to directives (collected with them)."
+      - what: "HTML-only pages (43 across de/fr/it: portrait, supervision system, direct supervision, regulation, etc.)"
+        why: "No files; descriptive web text only. Not saved (only file links were collected)."
+        possible_fix: "Save page HTML if web text is wanted (FAQ-style benchmark material)."
+      - what: "Text of 1 scanned PDF (fr interview reprint 'Article VPS', oak_bv:fr/QalZn8Lo7JmI)"
+        why: "No text layer; no OCR in the pipeline."
+      - what: "Explicit validity dates per directive version"
+        why: "Labels only give the version date ('Überarbeitete Version | 27.05.2025'); stored as date_published."
+    open_questions:
+      - Collect the SKPE Fachrichtlinien (new host skpe.ch, terms unchecked)?
+
+  - id: ahv_iv_merkblaetter
+    name: Informationsstelle AHV/IV – Merkblätter (leaflets) incl. annual-changes series
+    status: collected, 2026-10-15
+    updated: 2026-10-22
+    done: >
+      2026-10-15: all current leaflets of all 11 categories, de/fr/it. Text extracted. Complete for what is
+      online; older versions are not online (6 editions of the annual-changes leaflet missing).
+      2026-11-10: passages by numbered section (index/passages/ahv_iv_merkblaetter.jsonl); current editions only,
+      so their validity starts at the edition date.
+    next: >
+      Nothing planned. Old versions only via the Wayback Machine, if wanted (open question 6).
+    blocked_on: null
+    hosts: [www.ahv-iv.ch]
+    access_method: HTML crawl of 11 category pages (robots.txt disallows /sitemap); PDFs via short URLs
+    endpoints:
+      index: https://www.ahv-iv.ch/de/Merkblätter
+      pdf: "https://www.ahv-iv.ch/p/{nr}.{d|f|i}"
+    formats: [pdf]
+    languages: [de, fr, it]
+    est_volume: {files: "~234 (78 leaflets x 3; 56 current + 22 annual-changes 1.2005-1.2025)", size: "~60 MB"}
+    licence: "ALL RIGHTS RESERVED – internal use only, never republish"
+    terms_url: https://www.ahv-iv.ch/de/Impressum
+    update_frequency: yearly around 1 January, plus ad hoc
+    verified: true
+    verified_date: 2026-10-15
+    notes: >
+      Impressum: «Das Copyright für sämtliche Inhalte dieser Website liegt bei der Informationsstelle AHV/IV.
+      Für die Reproduktion jeglicher Elemente ist die schriftliche Zustimmung der Informationsstelle AHV/IV im Voraus einzuholen.»
+      Only current versions online. PDFs have no Content-Length and dynamic Last-Modified: dedupe by sha256.
+    collector: collectors/ahv_iv_merkblaetter.py plan|fetch; text via collectors/guidance_parse.py
+    collected:
+      files: 234   # 78 per language de/fr/it, 91 MB raw; all with text (text/ahv_iv_merkblaetter/)
+      leaflets: "62 current leaflets in 10 categories + 16 annual-changes issues (Jährliche Neuerungen), all in de/fr/it"
+      licence_note: "ALL RIGHTS RESERVED - INTERNAL USE ONLY - NEVER REPUBLISH"
+    missing:
+      - what: "Historical leaflet versions"
+        why: "Only current versions are online (plus the annual-changes series 2005-2025)."
+        possible_fix: "Wayback Machine (new host web.archive.org), if approved."
+      - what: "Any right to reproduce"
+        why: "All rights reserved by the Informationsstelle AHV/IV; written consent needed."
+        possible_fix: "Internal use only, never republish (licence_note)."
+      - what: "A sitemap-based crawl"
+        why: "robots.txt disallows /sitemap; the 11 category pages are crawled instead."
+      - what: "Annual-changes issues 1.2006, 1.2010, 1.2017, 1.2018, 1.2022, 1.2026"
+        why: "Not listed on the site (series has 16 issues between 1.2005 and 1.2025)."
+        possible_fix: "Wayback Machine, if approved."
+      - what: "Spanish and Portuguese leaflets"
+        why: "Out of scope (de/fr/it only)."
+    open_questions:
+      - Fetch historical leaflet versions from the Wayback Machine (new host web.archive.org)?
+
+  # ---- Case law ----
+  - id: entscheidsuche_caselaw
+    name: entscheidsuche.ch – Swiss court decisions (BGer incl. EVG 2000–2007, BVGer, cantonal social insurance courts)
+    status: postponed (user decision 2026-10-22)
+    updated: 2026-10-22
+    done: >
+      Inventory only (2026-10-15): access, volume and filter hit counts checked. Nothing downloaded yet. 2026-10-22: no
+      published rate limit (robots.txt has no Crawl-delay; the API doc only asks not to generate too much load).
+    next: >
+      Postponed (user 2026-10-22): benchmark and a working bot come first; case law is needed for a good bot later. When
+      resumed: decide originals vs text-only and the filter (STATUS.md open questions), download, extract cited articles.
+      Scope then: BGer incl. BGE, BVGer (appeals by insured persons abroad), cantonal social insurance courts. Read the API
+      PDF first. Filter: decisions citing any collected act (partial acts ZGB/OR/DBG/StHG/EFTA: only their in-scope
+      articles) or from the social-insurance divisions; report hit counts before downloading. Extract cited articles per
+      decision (regex, DE/FR/IT forms) into text/ as JSON.
+    blocked_on: null
+    hosts: [entscheidsuche.ch]
+    access_method: >
+      Elasticsearch POST to _search.php to select IDs (search_after on `id`, size<=10000; scroll not proxied),
+      then GET per-decision JSON + PDF/HTML under /docs/<Spider>/. Incremental: /docs/Jobs/<spider>/last
+      (complete per-run listing, current); /docs/Index/<spider>/last is stale since 2026-06-19.
+    endpoints:
+      search: https://entscheidsuche.ch/_search.php
+      docs: https://entscheidsuche.ch/docs/<Spider>/<Signatur>_<Num>_<Datum>.{json,html,pdf}
+      jobs: https://entscheidsuche.ch/docs/Jobs/<Spider>/last
+      index: https://entscheidsuche.ch/docs/Index/<Spider>/last
+      blocklist: https://entscheidsuche.ch/docs/Blockliste.json
+      courts_csv: https://entscheidsuche.ch/docs/Entscheidquellen.csv
+      facets: https://entscheidsuche.ch/docs/Facetten_alle.json
+      daily_counts: https://entscheidsuche.ch/docs/Snapshots/YYYY-MM-DD.json
+      spider_health: https://entscheidsuche.ch/docs/Indexer/status.json
+      api_doc: https://entscheidsuche.ch/pdf/EntscheidsucheAPI.pdf
+    spiders:
+      CH_BGer: {signaturen: {CH_BGer_008: 32713, CH_BGer_009: 17127}, total: 178974, from: 2000, format: html}
+      CH_BVGer: {signaturen: {CH_BVGE_001: 94872}, abteilung_III_prefix_C: 17054, from: 2007, format: pdf}
+      ZH_Sozialversicherungsgericht: {ZH_SVG_001: 35816, from: 2003, format: html}
+      GE_Gerichte: {GE_CJ_014: 27676, from: 2003, format: pdf}
+      VD_FindInfo: {VD_TC_004: 25665, from: 2009, format: pdf}
+      TI_Gerichte: {TI_TCAS_001: 13260, from: 1999, format: html}
+      SG_Gerichte: {SG_VSG_001: 7658, from: 2007, format: pdf}
+      BL_Gerichte: {BL_KG_002: 4005}
+      FR_Gerichte: {FR_TC_011: 3701}
+      SO_Omni: {SO_VSG_001: 2420}
+      BS_Omni: {BS_SVG_001: 2237}
+      AG_Gerichte: {AG_OG_007: 2149}
+      ZG_Verwaltungsgericht: {ZG_VG_001: 794}
+      LU_Gerichte: {LU_VWG_003: 268}
+      JU_Gerichte: {JU_TC_006: 50}
+      citation_filter_only: [BE_Verwaltungsgericht, GR_Gerichte, NE_Omni, SZ_Verwaltungsgericht, VS_Gerichte, TG_OG, AR_Gerichte, GL_Omni, NW_Gerichte, UR_Gerichte, SH_OG, ZH_Obergericht, ZH_Verwaltungsgericht]
+    formats: [json, html, pdf]
+    languages: [de, fr, it]   # original language only
+    est_volume:
+      files: "185k–226k decisions (x2 files each: json + html/pdf); 26k if 2nd/3rd pillar only"
+      size: "~20–22 GB originals (pension core only ~15 GB; 2nd/3rd pillar only ~2.8 GB); json ~0.5 GB"
+    licence: >
+      Decisions not copyright-protected (Art. 5 Abs. 1 lit. c URG). entscheidsuche.ch: "free to use the API and
+      the cases in any way you want"; asks attribution "Quelle: entscheidsuche.ch" and voluntary donation for commercial use.
+    terms_url: https://entscheidsuche.ch/dataUsage
+    update_frequency: daily partial scrape per spider, monthly full rescan
+    verified: true
+    verified_date: 2026-10-15
+    hit_counts:   # ES match_phrase on attachment.content, 2026-10-15
+      BVG: 12651
+      LPP: 13599
+      SR_831.40: 5478
+      AHVG: 13615
+      LAVS: 14276
+      SR_831.10: 10545
+      IVG: 55958
+      LAI: 33888
+      SR_831.20: 34897
+      ELG: 5506
+      LPC: 7468
+      SR_831.30: 5790
+      ATSG: 88452
+      LPGA: 67663
+      SR_830.1: 73317
+      FZG: 2396
+      LFLP: 3638
+      SR_831.42: 2103
+      BVV2: 2049
+      OPP2: 2795
+      SR_831.441.1: 2208
+      BVV3_OPP3_831.461.3: 545
+      pillar_3a_terms: 1552
+      UVG_LAA: 33099
+      union_2nd_3rd_pillar: 26084
+      union_pension_core: 132498
+      union_core_plus_ATSG: 185524
+      union_core_plus_ATSG_or_SV_divisions: 225585
+      SV_divisions_only: 178833
+      per_court_union_core_plus_ATSG: {CH_BGer: 30890, CH_BGer_008: 18683, CH_BGer_009: 9515, CH_BGE: 2741, CH_BGE_007: 2224, CH_BVGE: 11998, ZH_SVG: 31713, GE_CJ_014: 19351, VD_TC_004: 24035, TI_TCAS: 10896, SG_VSG: 7468, BE_VG: 8539, GR_VG: 4031, BL_KG_002: 3937, FR_TC_011: 3324}
+      evg_2000_2007_by_prefix: {I: 5435, U: 2953, C: 1961, H: 1589, K: 1009, B: 777, P: 389, M: 60}
+    notes: >
+      No bulk zips. Index/<spider>/last stale since 2026-06-19 — use Jobs/<spider>/last (~55 MB per run for CH_BGer).
+      CH_BGer spider health 'offen' (last ok 2026-10-01). EVG decisions 2000–mid-2007 present under CH_BGer_008
+      (old case nos. I/H/B/P/K/U/C/M); CH_BGer_016 (EVG) empty. ES also returns full extracted text (attachment.content)
+      as a lighter alternative to PDFs. Honour Blockliste.json and deletions (privacy). OW texts appear not indexed.
+      VS Kantonsgericht social-insurance chamber and TG Versicherungsgericht not covered.
+    missing:
+      - what: "Unpublished EVG decisions before 2000"
+        why: "CH_BGer coverage starts in 2000; older EVG decisions only exist as published BGE V (see entscheidsuche_bge_leading)."
+      - what: "BVGer decisions before 2007"
+        why: "The court started in 2007; earlier appeals by insured persons abroad went to the Rekurskommission AHV/IV (not covered)."
+      - what: "VS and TG social insurance courts"
+        why: "Not scraped by entscheidsuche.ch."
+        possible_fix: "Cantonal court websites, if needed."
+      - what: "OW decisions"
+        why: "Present but not full-text indexed, so the citation filter cannot find them."
+      - what: "Decisions on the blocklist"
+        why: "Removed by entscheidsuche.ch for privacy (Blockliste.json); must stay excluded."
+      - what: "Download approval"
+        why: "Originals are ~15-22 GB, above the 5 GB stop line."
+        possible_fix: "Decide originals vs ES text only, and the filter (open question 1)."
+    open_questions:
+      - Approve >5 GB download (originals ~15–22 GB) or text-only via ES attachment.content?
+      - Filter choice: pension core (132k) vs core+ATSG (186k) vs +all SV divisions (226k; brings in UVG/KVG/ALV)?
+      - Should cantonal gaps (VS, TG, OW) be filled from cantonal sites later?
+
+  - id: entscheidsuche_bge_leading
+    name: BGE leading decisions (Federal Supreme Court official reports) via entscheidsuche.ch spider CH_BGE
+    status: postponed (user decision 2026-10-22)
+    updated: 2026-10-22
+    done: >
+      Inventory only (2026-10-15): hit counts checked, nothing downloaded. A 100-decision sample of BGE V from Hugging
+      Face (rcds) is in benchmark_sources.yaml.
+    next: >
+      Postponed with entscheidsuche_caselaw (user 2026-10-22). When resumed: collect together with it (small, ~0.1 GB).
+    blocked_on: null
+    hosts: [entscheidsuche.ch]
+    access_method: ES query hierarchy=CH_BGE_007 (BGE Teil V) plus citation filter on other BGE parts; GET /docs/CH_BGE/*.{json,html}
+    endpoints:
+      search: https://entscheidsuche.ch/_search.php
+      docs: https://entscheidsuche.ch/docs/CH_BGE/
+    formats: [json, html]
+    languages: [de, fr, it]
+    est_volume:
+      files: "BGE V 3,294 (1970–2026); BGE all parts citing pension core 2,457; 2nd/3rd pillar subset 638"
+      size: "~0.1 GB"
+    licence: Art. 5 URG (not protected); attribution to entscheidsuche.ch requested
+    terms_url: https://entscheidsuche.ch/dataUsage
+    update_frequency: daily
+    verified: true
+    verified_date: 2026-10-15
+    hit_counts: {CH_BGE_total: 21360, CH_BGE_007_TeilV: 3294, BGE_union_pension_core: 2457, BGE_V_union_pension_core: 1988, BGE_union_2nd_3rd_pillar: 638, BGE_V_BVG: 403, BGE_V_AHVG: 837, BGE_V_IVG: 883}
+    notes: CH_BGE_007 = Teil V (Sozialversicherungsrecht). BVG cases also in Teil III (Vorsorgeausgleich) and Teil II.
+    missing:
+      - what: "EVGE 1951-1969 (EVG reports before BGE V)"
+        why: "Not on entscheidsuche.ch; no public digital source found."
+      - what: "BVG cases outside BGE Teil V"
+        why: "Vorsorgeausgleich cases are in Teil III, some in Teil II; only reachable via the citation filter."
+    open_questions:
+      - EVGE 1951–1969 (pre-BGE-V EVG reports) not on entscheidsuche; source unknown, probably out of scope.
+
+  - id: bger_direct
+    name: Bundesgericht website (www.bger.ch)
+    status: not_needed
+    updated: 2026-10-22
+    done: >
+      2026-10-15: checked; behind a bot challenge. Nothing collected and nothing needed: entscheidsuche
+      covers BGer and BGE.
+    next: >
+      Nothing planned.
+    blocked_on: null
+    hosts: [www.bger.ch, relevancy.bger.ch]
+    access_method: none — not needed
+    formats: [html]
+    languages: [de, fr, it]
+    est_volume: {files: 0, size: "0"}
+    licence: Art. 5 URG
+    terms_url: null
+    update_frequency: daily
+    verified: false
+    verified_date: 2026-10-15
+    notes: >
+      www.bger.ch behind Imperva/Incapsula bot challenge (even robots.txt blocked); server omits TLS intermediate cert.
+      relevancy.bger.ch (http only) robots.txt disallows /php/jurivoc, /php/taf, /php/azabvger. entscheidsuche covers BGer + BGE.
+    missing:
+      - what: "Direct access to bger.ch"
+        why: "Behind an Imperva bot challenge (even robots.txt); the CLAUDE.md rule excludes CAPTCHAs."
+        possible_fix: "Not needed: entscheidsuche covers BGer and BGE."
+    open_questions:
+      - bger.ch search-tool terms could not be read (blocked); irrelevant unless direct access becomes necessary.
+
+  - id: bvger_direct
+    name: Bundesverwaltungsgericht website (www.bvger.ch)
+    status: not_needed
+    updated: 2026-10-22
+    done: >
+      2026-10-15: checked. Nothing collected and nothing needed: entscheidsuche covers BVGer from 2007.
+    next: >
+      Nothing planned (only if the BVGE leading-decision flag is needed).
+    blocked_on: null
+    hosts: [www.bvger.ch]
+    access_method: none — not needed (entscheidsuche CH_BVGer complete from 2007)
+    formats: [pdf]
+    languages: [de, fr, it]
+    est_volume: {files: 0, size: "0"}
+    licence: Art. 5 URG for decisions; site notice requires written consent for reproduction of site content
+    terms_url: https://www.bvger.ch/de/impressum
+    update_frequency: daily
+    verified: true
+    verified_date: 2026-10-15
+    notes: robots.txt allows everything. Only needed if the BVGE-published (Leitentscheid) flag is required.
+    missing:
+      - what: "BVGE (published leading decision) flag"
+        why: "entscheidsuche CH_BVGer may not mark which decisions were published as BVGE."
+        possible_fix: "Only if needed: bvger.ch (robots.txt allows)."
+    open_questions: []
+
+  - id: skpe_fachrichtlinien
+    name: SKPE Fachrichtlinien (FRP) – technical guidelines of the Swiss chamber of pension fund experts
+    status: "inventoried 2026-10-16; NOT downloaded (user decision)"
+    updated: 2026-10-22
+    done: >
+      2026-10-16: entry only, not downloaded (your decision).
+    next: >
+      Collect if approved; check the licence first.
+    blocked_on: Open question 7 (optional extras).
+    hosts: [www.skpe.ch]
+    endpoints:
+      page: https://www.skpe.ch/fachrichtlinien
+      example: http://www.skpe.ch/application/files/3417/4980/2735/SKPE_FRP_5_genehmigt_an_GV_2025_03_27_DE.pdf
+    formats: [pdf]
+    languages: [de, fr]
+    licence: unknown (SKPE publication); check before collecting
+    verified: true
+    verified_date: 2026-10-16
+    notes: >
+      FRP 1-7 (e.g. FRP 2 technical provisions, FRP 4 technical interest rate, FRP 5 Deckungsgrad, FRP 7 funds in
+      competition). OAK BV declared several of them minimum standards (Weisungen W-03/2014, collected via oak_bv).
+      Referenced in the EBV exams (e.g. 2025: FRP 2, 4, 7). The /fachrichtlinien page itself links only W-03/2014; the FRP
+      PDFs are linked elsewhere on the site.
+    missing:
+      - what: "All FRP documents"
+        why: "Not downloaded: user decision 2026-10-16 (entry only)."
+        possible_fix: "Collect when approved; check licence first."
+    open_questions: []
+
+  # ---- Pension fund lists (individual funds: meta/pension_funds.yaml) ----
+  - id: fund_registers_art48
+    name: Registers of occupational pension institutions (Art. 48 BVG / Art. 3 BVV 1), 7 regional supervisory authorities
+    status: collected, 2026-10-15
+    updated: 2026-10-22
+    done: >
+      2026-10-15: current lists of all 7 regional supervisory authorities downloaded and parsed into
+      text/fund_registers/funds.csv (2,490 institutions). Complete for the current editions; some names parsed
+      heuristically.
+    next: >
+      Nothing planned. Refresh when a new fund selection needs it.
+    blocked_on: null
+    collectors:
+      - collectors/fund_registers.py plan|fetch|parse   # -> meta/fund_registers_plan.jsonl, raw/fund_registers/, text/fund_registers/
+    hosts: [www.atioz.ch, www.aufsichtbern.ch, www.zbsa.ch, www.bsabb.ch, www.as-so.ch, www.asfip-ge.ch, www.bvsa.ch]
+    access_method: one HTML page (ATIOZ) + PDF lists (others); parse into a fund table keyed by UID
+    endpoints:
+      - https://www.atioz.ch/de/berufliche-vorsorge/verzeichnis_BVG/
+      - https://www.aufsichtbern.ch/de/vorsorgeeinrichtungen/stiftungsverzeichnisse
+      - https://www.zbsa.ch/verzeichnisse
+      - https://www.bsabb.ch/vorsorgeeinrichtungen/verzeichnis
+      - https://www.as-so.ch/de/berufliche-vorsorge/verzeichnis-der-beaufsichtigten-einrichtungen
+      - https://www.asfip-ge.ch/publications-et-communications/repertoire-des-institutions-de-prevoyance-surveillees-art-3-opp1/
+      - https://www.bvsa.ch/vorsorgeeinrichtungen/bvg-registrierte-einrichtungen
+      - https://www.bvsa.ch/vorsorgeeinrichtungen/ausserobligatorische-vorsorgeeinrichtungen
+    formats: [html, pdf]
+    languages: [de, fr, it]
+    est_volume: {files: "~19", size: "< 5 MB", entries: "~2000-3000"}
+    licence: public by law (Art. 3 BVV 1); no explicit reuse licence
+    update_frequency: annual plus ad hoc
+    verified: true
+    verified_date: 2026-10-15
+    notes: >
+      ATIOZ (ZH, GL, SH, AR, AI, SG, GR, TG, TI; since 1.1.2026), BBSA (BE, FR), ZBSA (LU, UR, SZ, OW, NW, ZG),
+      BSABB (BS, BL), As-So (VD, VS, NE, JU), ASFIP (GE), BVSA (AG, SO). No asset figures.
+      OAK BV directly supervises AEIS, Sicherheitsfonds, Anlagestiftungen. asfip-ge.ch crawl-delay 10.
+    missing:
+      - what: "Asset figures per fund"
+        why: "The registers list institutions only, no assets; ranking needs another source."
+        possible_fix: "See fund_ranking_assets."
+      - what: "Uniform format"
+        why: "One HTML page (ATIOZ) and PDF lists in different layouts per authority."
+        possible_fix: "Parse each into one table keyed by UID."
+      - what: "French/Italian editions of the lists"
+        why: "Each authority publishes one edition (ASFIP French, the others German, As-So bilingual entries); the lists are names, so one edition suffices."
+      - what: "Exact names for ~5% of entries"
+        why: "The PDF layouts differ per authority; the name is taken heuristically from the nearest line (26 entries have no name,
+          at least 103 names are cut at a line break). The raw PDFs are the reference."
+        possible_fix: "Per-authority parsers, if the table is used beyond selecting funds."
+      - what: "Institutions supervised directly by OAK BV (Auffangeinrichtung, Sicherheitsfonds, investment foundations)"
+        why: "Not in the regional registers; the Auffangeinrichtung is handled separately (id aeis_auffangeinrichtung)."
+      - what: "Segment (company fund / collective / 3a) per institution"
+        why: "Only ATIOZ classifies segments, and its filter works client-side only (?segment= returns the full page;
+          4 duplicate files fetched 2026-10-15, marked in the manifest). Other lists give a 'Typ' only partly."
+    collected:
+      files: "23 (19 distinct: ATIOZ HTML + 18 PDFs; 4 ATIOZ duplicates from the segment probe), 6.7 MB; doc_type fund_register"
+      table: "text/fund_registers/funds.csv: 2,490 institutions (1,197 registered, 1,293 non-registered), UID-keyed
+        (ASFIP: register number, no UID published). Per authority: ATIOZ 862, ZBSA 318, BBSA 358, As-So 240, BSABB 260,
+        BVSA 267, ASFIP 185. Editions dated 2026-01-01 to 2026-09-08."
+    open_questions: []
+
+  - id: fund_ranking_assets
+    name: Per-fund asset figures for ranking (Klima-Allianz Klima-Rating table)
+    status: not_needed (user decision 2026-10-22)
+    updated: 2026-10-22
+    done: >
+      2026-10-15: Klima-Allianz table found and checked, not downloaded. Dropped 2026-10-22 (user): no ranking
+      needed; funds are picked by name (10 large funds collected 2026-10-16, 39 candidates in meta/pension_funds.yaml).
+    next: >
+      Nothing planned.
+    blocked_on: null
+    hosts: [www.klima-allianz.ch]
+    access_method: single PDF; confirm each fund's assets from its own annual report. robots.txt allows (checked 2026-10-15).
+    endpoints: [https://www.klima-allianz.ch/wp-content/uploads/Klima-Rating_Gruen-Rot-Einstufung-Anlagevolumen250928.pdf]
+    formats: [pdf]
+    languages: [de]
+    est_volume: {files: 1, size: 454 KB}
+    licence: unclear (NGO publication)
+    verified: true
+    verified_date: 2026-10-15
+    notes: Only public per-fund "Total Aktiven" table found; some values estimated. Seed only, not authoritative.
+    missing:
+      - what: "Authoritative per-fund asset ranking"
+        why: "No official public list exists; the Klima-Allianz table is an NGO publication, partly estimated, licence unclear."
+        possible_fix: "Not needed: no ranking, funds are picked by name (user 2026-10-22)."
+    open_questions: []
+
+  - id: oak_bv_financial_situation
+    name: OAK BV Bericht finanzielle Lage + Datenauswertung 2014-2025
+    status: collected via oak_bv, 2026-10-15
+    updated: 2026-10-22
+    done: >
+      Collected completely via oak_bv (2026-10-15).
+    next: >
+      Nothing planned.
+    blocked_on: null
+    hosts: [www.oak-bv.admin.ch]
+    endpoints:
+      - https://www.oak-bv.admin.ch/de/bericht-finanzielle-lage-vorsorgeeinrichtungen
+    formats: [pdf, xlsx]
+    languages: [de, fr, it]
+    est_volume: {files: "~27", size: "~25 MB"}
+    licence: Bund general terms
+    terms_url: https://www.oak-bv.admin.ch/de/rechtliches
+    update_frequency: annual (May/June)
+    verified: true
+    verified_date: 2026-10-15
+    notes: Aggregated/anonymised; not usable for ranking. Context material (overlaps oak_bv).
+    missing:
+      - what: "Per-fund data"
+        why: "Reports are aggregated and anonymised."
+      - what: "Nothing separate"
+        why: "Its reports, data evaluations 2013-2025 and survey documents were collected by collectors/oak_bv.py (same host)."
+    open_questions: []
+
+  - id: bfs_pk_statistik
+    name: BFS Pensionskassenstatistik (opendata.swiss)
+    status: candidate
+    updated: 2026-10-22
+    done: >
+      Noted as a candidate (2026-10-15), not contacted.
+    next: >
+      Probably not needed (aggregates only).
+    blocked_on: null
+    hosts: [ckan.opendata.swiss]
+    endpoints: [https://ckan.opendata.swiss/dataset/kennzahlen-der-pensionskassenstatistik]
+    formats: [csv]
+    licence: non-commercial; commercial with permission; attribution
+    verified: false
+    verified_date: 2026-10-15
+    notes: Aggregates only. Not contacted.
+    missing:
+      - what: "Everything: not contacted"
+        why: "Aggregates only; may not be needed."
+    open_questions: ["Needed at all?"]
+
+  - id: zefix
+    name: ZEFIX / LINDAS commercial register (UID join)
+    status: candidate
+    updated: 2026-10-22
+    done: >
+      Noted as a candidate (2026-10-15), not contacted.
+    next: >
+      Only if fund names/UIDs need normalising.
+    blocked_on: null
+    hosts: [ld.admin.ch, www.zefix.ch]
+    access_method: LINDAS SPARQL (public); ZEFIX REST needs credentials
+    endpoints: [https://ld.admin.ch/sparql]
+    licence: open government data (verify)
+    verified: false
+    verified_date: 2026-10-15
+    notes: Normalise names/UIDs from registers. Not contacted.
+    missing:
+      - what: "ZEFIX REST API"
+        why: "Needs credentials; excluded by the no-login rule."
+        possible_fix: "LINDAS SPARQL (public), not contacted yet."
+    open_questions: []
+
+  - id: sfbvg
+    name: Sicherheitsfonds BVG
+    status: inventoried
+    updated: 2026-10-22
+    done: >
+      2026-10-15: checked; no member list published. Its legal basis (SFV) was collected with Fedlex.
+    next: >
+      Nothing planned.
+    blocked_on: null
+    hosts: [sfbvg.ch]
+    verified: true
+    verified_date: 2026-10-15
+    notes: No public member list. Its regulations may be guidance material.
+    missing:
+      - what: "Member list"
+        why: "Sicherheitsfonds BVG publishes no member list."
+      - what: "Its own regulations"
+        why: "Not a pension fund (no members or benefits plans); its legal basis, SFV 831.432.1, was collected with Fedlex. Not collected with the funds."
+        possible_fix: "Add to meta/pension_funds.yaml if wanted."
+    open_questions: []

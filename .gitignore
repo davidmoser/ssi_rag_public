@@ -1,0 +1,20 @@
+# Large or regenerable data: originals (raw/) and derived text (text/) stay out of git.
+# (The agent-written FEAS items, costly to redo, are versioned in benchmark/feas_items/.)
+# meta/manifest.jsonl records every file with its sha256, so raw/ can be checked and re-fetched.
+/raw/
+/text/
+
+# Bot corpus, search index and concept graph, rebuilt from text/ (bot/corpus/passages.py, bot/sources/law.py build,
+# bot/sources/concept_*.py)
+/index/
+
+# Collector logs (per run, noisy)
+/logs/
+
+# Environment and tools
+.venv/
+__pycache__/
+*.pyc
+.idea/
+.DS_Store
+.env

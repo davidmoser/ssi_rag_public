@@ -1,0 +1,8 @@
+# Frozen once a run has used it: change only by copying to <name>-v2.yaml (see bot/pipeline.py).
+description: Opus 5.5 with Claude Code's own web search and fetch (exam sites blocked for fetch), no retrieval
+  (Claude Code on the subscription).
+model: claudecode/opus
+model_args: {effort: medium, web: true}
+system_prompt: exam
+steps:
+  - generate

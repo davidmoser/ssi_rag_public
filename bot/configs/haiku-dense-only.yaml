@@ -1,0 +1,9 @@
+# Frozen once a run has used it: change only by copying to <name>-v2.yaml (see bot/pipeline.py).
+description: Phase 6 diagnosis. haiku-dense-rag with the same passages, but told to answer from them alone and to
+  say "nicht in den Quellen gefunden" where they do not cover a point, instead of relying on its own knowledge.
+model: claudecode/haiku
+model_args: {effort: medium}
+system_prompt: exam
+steps:
+  - dense_rag: {k_fedlex: 20, k_other: 5, header: only}
+  - generate

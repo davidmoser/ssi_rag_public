@@ -1,0 +1,9 @@
+# Frozen once a run has used it: change only by copying to <name>-v2.yaml (see bot/pipeline.py).
+description: Opus 5.5 with the 5 best-matching earlier FEAS exam tasks and official solutions (2017-2024, same
+  subject and language, BM25) before the question.
+model: claudecode/opus
+model_args: {effort: medium}
+system_prompt: exam
+steps:
+  - past_exams: {k: 5}
+  - generate

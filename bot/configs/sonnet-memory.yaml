@@ -1,0 +1,7 @@
+# Frozen once a run has used it: change only by copying to <name>-v2.yaml (see bot/pipeline.py).
+description: Sonnet 5.5 from memory, no tools, no retrieval (Claude Code on the subscription).
+model: claudecode/sonnet
+model_args: {effort: medium}
+system_prompt: exam
+steps:
+  - generate

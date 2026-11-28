@@ -1,0 +1,27 @@
+[project]
+name = "ssi-rag"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=2.1.0",
+    "httpx>=0.28.1",
+    "inspect-ai>=0.3.283",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.4",
+    "pdfplumber>=0.11.10",
+    "pyyaml>=6.0.3",
+    "requests>=2.34.2",
+    "scipy>=1.18.1",
+    "z3-solver>=5.3.3.0",
+]
+
+[dependency-groups]
+rerank = ["torch>=2.6", "transformers>=4.51"]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

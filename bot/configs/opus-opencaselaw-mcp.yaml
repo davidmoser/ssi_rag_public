@@ -1,0 +1,8 @@
+# Frozen once a run has used it: change only by copying to <name>-v2.yaml (see bot/pipeline.py).
+description: Opus 5.5 with the opencaselaw MCP server (case law, statutes, Botschaften, federal practice), every
+  tool allowed (including attest_response, which sends the draft answer to the server); Opus decides when to call.
+model: claudecode/opus
+model_args: {effort: medium, mcp: "https://mcp.opencaselaw.ch"}
+system_prompt: exam
+steps:
+  - generate

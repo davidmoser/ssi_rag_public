@@ -1,0 +1,208 @@
+# Acts collected by collectors/fedlex.py (Phase 1 seed list, SR numbers verified via SPARQL 2026-10-15).
+# cc = Fedlex ELI of the consolidated act (https://fedlex.data.admin.ch/eli/cc/<cc>).
+# Predecessor acts that carried the same SR number are listed separately (needed for older insured events).
+acts:
+  - {sr: "101",              short: BV,         doc_type: statute,   cc: "1999/404",          note: "Art. 111-113 are the focus; whole act collected"}
+  - {sr: "830.1",            short: ATSG,       doc_type: statute,   cc: "2002/510"}
+  - {sr: "830.11",           short: ATSV,       doc_type: ordinance, cc: "2002/569"}
+  - {sr: "831.10",           short: AHVG,       doc_type: statute,   cc: "63/837_843_843"}
+  - {sr: "831.101",          short: AHVV,       doc_type: ordinance, cc: "63/1185_1183_1185"}
+  - {sr: "831.20",           short: IVG,        doc_type: statute,   cc: "1959/827_857_845"}
+  - {sr: "831.201",          short: IVV,        doc_type: ordinance, cc: "1961/29_29_29"}
+  - {sr: "831.30",           short: ELG,        doc_type: statute,   cc: "2007/804"}
+  - {sr: "831.30",           short: ELG-1965,   doc_type: statute,   cc: "1965/537_541_535",  note: "predecessor, in force until 2007-12-31"}
+  - {sr: "831.301",          short: ELV,        doc_type: ordinance, cc: "1971/37_37_37"}
+  - {sr: "831.40",           short: BVG,        doc_type: statute,   cc: "1983/797_797_797"}
+  - {sr: "831.435.1",        short: BVV1,       doc_type: ordinance, cc: "2011/460"}
+  - {sr: "831.435.1",        short: BVV1-1983,  doc_type: ordinance, cc: "1983/829_829_829",  note: "predecessor"}
+  - {sr: "831.441.1",        short: BVV2,       doc_type: ordinance, cc: "1984/543_543_543"}
+  - {sr: "831.461.3",        short: BVV3,       doc_type: ordinance, cc: "1985/1778_1778_1778"}
+  - {sr: "831.411",          short: WEFV,       doc_type: ordinance, cc: "1994/2379_2379_2379"}
+  - {sr: "831.42",           short: FZG,        doc_type: statute,   cc: "1994/2386_2386_2386"}
+  - {sr: "831.425",          short: FZV,        doc_type: ordinance, cc: "1994/2399_2399_2399"}
+  - {sr: "832.20",           short: UVG,        doc_type: statute,   cc: "1982/1676_1676_1676"}
+  - {sr: "0.142.112.681",    short: FZA,        doc_type: treaty,    cc: "2002/243",          note: "incl. Annex II"}
+  - {sr: "0.831.109.268.1",  short: VO883/2004, doc_type: treaty,    cc: "2012/323"}
+  - {sr: "0.831.109.268.11", short: VO987/2009, doc_type: treaty,    cc: "2012/356"}
+  - {sr: "0.831.109.268.1",  short: VO1408/71,  doc_type: treaty,    cc: "2004/11",           note: "predecessor coordination regulation"}
+  - {sr: "0.831.109.268.11", short: VO574/72,   doc_type: treaty,    cc: "2005/540",          note: "predecessor implementing regulation"}
+
+  # ---- Additions approved 2026-10-15 (see STATUS.md). SR numbers verified via SPARQL. ----
+  # partial: true = only the articles in `scope` are in scope; the whole act is collected (Fedlex has no per-article
+  # files), and its dispatches only count as core if the title concerns pensions (fedlex_dispatches.py).
+  - {sr: "831.111",          short: VFV,        doc_type: ordinance, cc: "1961/419_429_439", dispatch_rule: title}
+  - {sr: "831.131.12",       short: RV-AHV,     doc_type: ordinance, cc: "1996/688_688_688", dispatch_rule: title}
+  - {sr: "831.131.12",       short: RV-1952,    doc_type: ordinance, cc: "1952/281_285_289",  note: "predecessor", dispatch_rule: title}
+  - {sr: "831.135.1",        short: HVA,        doc_type: ordinance, cc: "1978/1387_1387_1387", dispatch_rule: title}
+  - {sr: "831.232.51",       short: HVI,        doc_type: ordinance, cc: "1976/2664_2664_2664", dispatch_rule: title}
+  - {sr: "831.232.51",       short: HV-1972,    doc_type: ordinance, cc: "1972/1752_1776_1956", note: "aids in special cases, same SR", dispatch_rule: title}
+  - {sr: "831.403.2",        short: ASV,        doc_type: ordinance, cc: "2011/459", dispatch_rule: title}
+  - {sr: "831.432.1",        short: SFV,        doc_type: ordinance, cc: "1998/1662_1662_1662", dispatch_rule: title}
+  - {sr: "831.432.1",        short: SFV1-1984,  doc_type: ordinance, cc: "1985/12_12_12",     note: "predecessor", dispatch_rule: title}
+  - {sr: "832.202",          short: UVV,        doc_type: ordinance, cc: "1983/38_38_38", dispatch_rule: title}
+  - {sr: "833.1",            short: MVG,        doc_type: statute,   cc: "1993/3043_3043_3043", dispatch_rule: title}
+  - {sr: "833.1",            short: MVG-1949,   doc_type: statute,   cc: "1949/1671_1775_1705", note: "predecessor", dispatch_rule: title}
+  - {sr: "837.2",            short: ÜLG,        doc_type: statute,   cc: "2021/373", dispatch_rule: title}
+  - {sr: "837.21",           short: ÜLV,        doc_type: ordinance, cc: "2021/376", dispatch_rule: title}
+  - {sr: "837.174",          short: BVV-ALV,    doc_type: ordinance, cc: "1997/1101_1101_1101", note: "occupational pension cover of unemployed persons", dispatch_rule: title}
+  - {sr: "210",              short: ZGB,        doc_type: statute,   cc: "24/233_245_233",    partial: true, scope: "Art. 122-124e (pension splitting on divorce)"}
+  - {sr: "220",              short: OR,         doc_type: statute,   cc: "27/317_321_377",    partial: true, scope: "Art. 331-331f (staff pension provision)"}
+  - {sr: "642.11",           short: DBG,        doc_type: statute,   cc: "1991/1184_1184_1184", partial: true, scope: "taxation of pillar 2/3a contributions and benefits"}
+  - {sr: "642.11",           short: BdBSt-1940, doc_type: ordinance, cc: "56/1947_2021_2107", partial: true, scope: "predecessor of DBG (until 1994)"}
+  - {sr: "642.14",           short: StHG,       doc_type: statute,   cc: "1991/1256_1256_1256", partial: true, scope: "taxation of pillar 2/3a contributions and benefits"}
+  - {sr: "0.632.31",         short: EFTA,       doc_type: treaty,    cc: "1960/590_635_621",  partial: true, scope: "Annex K and its Appendix 2 (social security coordination)"}
+
+  # ---- Bilateral social security agreements and their administrative arrangements (SSA/VV), generated via SPARQL ----
+  - {sr: "0.831.109.123.1", short: SSA-123.1-2022, doc_type: treaty, cc: "2023/554", note: "Abkommen vom 18. Februar 2022 zwischen der Schweizerischen Eidgenossenschaft und der Republik Albanien über so"}
+  - {sr: "0.831.109.123.11", short: VV-123.11-2022, doc_type: treaty, cc: "2023/556", note: "Verwaltungsvereinbarung vom 18. Februar 2022 zur Durchführung des Abkommens zwischen der Schweizerischen Eidge"}
+  - {sr: "0.831.109.136.1", short: SSA-136.1-1964, doc_type: treaty, cc: "1966/602_622_619", note: "Abkommen vom 25. Februar 1964 zwischen der Schweizerischen Eidgenossenschaft und der Bundesrepublik Deutschlan"}
+  - {sr: "0.831.109.136.2", short: SSA-136.2-1977, doc_type: treaty, cc: "1980/1607_1607_1607", note: "Übereinkommen vom 9. Dezember 1977 zwischen der Bundesrepublik Deutschland, dem Fürstentum Liechtenstein, der "}
+  - {sr: "0.831.109.136.11", short: SSA-136.11-1962, doc_type: treaty, cc: "1963/949_941_977", note: "Zusatzabkommen vom 24. Dezember 1962 über Sozialversicherung zwischen der Schweizerischen Eidgenossenschaft un"}
+  - {sr: "0.831.109.136.13", short: VV-136.13-1967, doc_type: treaty, cc: "1969/716_735_734", note: "Vereinbarung vom 23. August 1967 zwischen dem schweizerischen Bundesrat und der Regierung der Bundesrepublik D"}
+  - {sr: "0.831.109.136.13", short: VV-136.13-1978, doc_type: treaty, cc: "1980/1662_1662_1662", note: "Vereinbarung vom 25. August 1978 zur Durchführung des Abkommens zwischen der Schweizerischen Eidgenossenschaft"}
+  - {sr: "0.831.109.136.21", short: SSA-136.21-1982, doc_type: treaty, cc: "1984/21_21_21", note: "Zusatzübereinkommen vom 8. Oktober 1982 zum Übereinkommen vom 9. Dezember 1977 zwischen der Bundesrepublik Deu"}
+  - {sr: "0.831.109.136.22", short: VV-136.22-1979, doc_type: treaty, cc: "1980/1625_1625_1625", note: "Vereinbarung vom 28. März 1979 zur Durchführung des Übereinkommens vom 9. Dezember 1977 zwischen der Bundesrep"}
+  - {sr: "0.831.109.136.121", short: SSA-136.121-1975, doc_type: treaty, cc: "1976/2048_2048_2048", note: "Erstes Zusatzabkommen vom 9. September 1975 zum Abkommen vom 25. Februar 1964 zwischen der Schweizerischen Eid"}
+  - {sr: "0.831.109.136.122", short: SSA-136.122-1989, doc_type: treaty, cc: "1990/492_492_492", note: "Zweites Zusatzabkommen vom 2. März 1989 zum Abkommen vom 25. Februar 1964 zwischen der Schweizerischen Eidgeno"}
+  - {sr: "0.831.109.158.1", short: SSA-158.1-2006, doc_type: treaty, cc: "2007/941", note: "Abkommen vom 9. Oktober 2006 zwischen der Schweizerischen Eidgenossenschaft und Australien über Soziale Sicher"}
+  - {sr: "0.831.109.158.11", short: VV-158.11-2007, doc_type: treaty, cc: "2009/55", note: "Verwaltungsvereinbarung vom 7. Dezember 2007 zur Durchführung des Abkommens über Soziale Sicherheit zwischen d"}
+  - {sr: "0.831.109.163.1", short: SSA-163.1-1967, doc_type: treaty, cc: "1969/11_12_12", note: "Abkommen vom 15. November 1967 zwischen der Schweizerischen Eidgenossenschaft und der Republik Österreich über"}
+  - {sr: "0.831.109.163.15", short: VV-163.15-1968, doc_type: treaty, cc: "1969/35_39_39", note: "Vereinbarung vom 1. Oktober 1968 zur Durchführung des Abkommens zwischen der Schweizerischen Eidgenossenschaft"}
+  - {sr: "0.831.109.172.1", short: SSA-172.1-1952, doc_type: treaty, cc: "1953/928_948_979", note: "Abkommen vom 17. Juni 1952 zwischen der Schweiz und Belgien über Sozialversicherung (mit Prot.)"}
+  - {sr: "0.831.109.172.1", short: SSA-172.1-1975, doc_type: treaty, cc: "1977/710_710_710", note: "Abkommen vom 24. September 1975 über Soziale Sicherheit zwischen der Schweizerischen Eidgenossenschaft und dem"}
+  - {sr: "0.831.109.172.12", short: VV-172.12-1953, doc_type: treaty, cc: "1953/938_958_991", note: "Verwaltungsvereinbarung vom 24. Juli 1953 betreffend die Durchführung des am 17. Juni 1952 zwischen der Schwei"}
+  - {sr: "0.831.109.172.12", short: VV-172.12-1978, doc_type: treaty, cc: "1979/721_721_721", note: "Verwaltungsvereinbarung vom 30. November 1978 zur Durchführung des Abkommens vom 24. September 1975 zwischen d"}
+  - {sr: "0.831.109.191.1", short: SSA-191.1-2018, doc_type: treaty, cc: "2021/480", note: "Abkommen vom 1. Oktober 2018 zwischen der Schweizerischen Eidgenossenschaft und Bosnien und Herzegowina über S"}
+  - {sr: "0.831.109.191.11", short: VV-191.11-2018, doc_type: treaty, cc: "2021/515", note: "Verwaltungsvereinbarung vom 1. Oktober 2018 zur Durchführung des Abkommens zwischen der Schweizerischen Eidgen"}
+  - {sr: "0.831.109.198.1", short: SSA-198.1-2014, doc_type: treaty, cc: "2019/523", note: "Abkommen vom 3. April 2014 zwischen der Schweizerischen Eidgenossenschaft und der Föderativen Republik Brasili"}
+  - {sr: "0.831.109.198.11", short: VV-198.11-2018, doc_type: treaty, cc: "2019/524", note: "Verwaltungsvereinbarung vom 25. Juli 2018 zur Durchführung des Abkommens zwischen der Schweizerischen Eidgenos"}
+  - {sr: "0.831.109.214.1", short: SSA-214.1-2006, doc_type: treaty, cc: "2007/904", note: "Abkommen vom 15. März 2006 zwischen der Schweizerischen Eidgenossenschaft und der Republik Bulgarien über Sozi"}
+  - {sr: "0.831.109.232.1", short: SSA-232.1-1994, doc_type: treaty, cc: "1995/4283_4283_4283", note: "Abkommen vom 24. Februar 1994 über Soziale Sicherheit zwischen der Schweizerischen Eidgenossenschaft und Kanad"}
+  - {sr: "0.831.109.232.2", short: SSA-232.2-1994, doc_type: treaty, cc: "1995/4300_4300_4300", note: "Vereinbarung vom 25. Februar 1994 über Soziale Sicherheit zwischen der Schweizerischen Eidgenossenschaft und Q"}
+  - {sr: "0.831.109.232.12", short: VV-232.12-1994, doc_type: treaty, cc: "1995/4296_4296_4296", note: "Verwaltungsvereinbarung vom 24. Februar 1994 zur Durchführung des Abkommens vom 24. Februar 1994 zwischen der "}
+  - {sr: "0.831.109.232.22", short: VV-232.22-1994, doc_type: treaty, cc: "1995/4311_4311_4311", note: "Verwaltungsvereinbarung vom 25. Februar 1994 zur Durchführung der Vereinbarung zwischen der Schweizerischen Ei"}
+  - {sr: "0.831.109.245.1", short: SSA-245.1-1996, doc_type: treaty, cc: "2000/316", note: "Abkommen vom 20. Juni 1996 zwischen der Schweizerischen Eidgenossenschaft und der Republik Chile über Soziale "}
+  - {sr: "0.831.109.245.11", short: VV-245.11-1997, doc_type: treaty, cc: "2000/348", note: "Verwaltungsvereinbarung vom 20. Juni 1997 zur Durchführung des Abkommens vom 20. Juni 1996 zwischen der Schwei"}
+  - {sr: "0.831.109.249.1", short: SSA-249.1-2015, doc_type: treaty, cc: "2017/269", note: "Abkommen vom 30. September 2015 zwischen der Regierung der Schweizerischen Eidgenossenschaft und der Regierung"}
+  - {sr: "0.831.109.258.1", short: SSA-258.1-1995, doc_type: treaty, cc: "1997/1459_1459_1459", note: "Abkommen vom 30. Mai 1995 zwischen der Schweizerischen Eidgenossenschaft und der Republik Zypern über Soziale "}
+  - {sr: "0.831.109.258.12", short: VV-258.12-1998, doc_type: treaty, cc: "2001/376", note: "Verwaltungsvereinbarung vom 20. Mai 1998 zur Durchführung des Abkommens vom 30. Mai 1995 zwischen der Schweize"}
+  - {sr: "0.831.109.281.1", short: SSA-281.1-2014, doc_type: treaty, cc: "2015/227", note: "Abkommen vom 20. Januar 2014 zwischen der Schweizerischen Eidgenossenschaft und der Republik Korea über sozial"}
+  - {sr: "0.831.109.291.1", short: SSA-291.1-1996, doc_type: treaty, cc: "1998/2157_2157_2157", note: "Abkommen vom 9. April 1996 zwischen der Schweizerischen Eidgenossenschaft und der Republik Kroatien über Sozia"}
+  - {sr: "0.831.109.291.12", short: VV-291.12-1997, doc_type: treaty, cc: "1998/2173_2173_2172", note: "Verwaltungsvereinbarung vom 24. November 1997 zur Durchführung des Abkommens vom 9. April 1996 zwischen der Sc"}
+  - {sr: "0.831.109.314.1", short: SSA-314.1-1954, doc_type: treaty, cc: "1955/283_290_298", note: "Abkommen vom 21. Mai 1954 zwischen der Schweizerischen Eidgenossenschaft und dem Königreich Dänemark über Sozi"}
+  - {sr: "0.831.109.314.1", short: SSA-314.1-1983, doc_type: treaty, cc: "1983/1553_1553_1553", note: "Abkommen vom 5. Januar 1983 zwischen der Schweizerischen Eidgenossenschaft und dem Königreich Dänemark über So"}
+  - {sr: "0.831.109.314.11", short: SSA-314.11-1962, doc_type: treaty, cc: "1962/1429_1479_1491", note: "Zusatzvereinbarung vom 15. November 1962 zum Abkommen vom 21. Mai 1954 zwischen der Schweizerischen Eidgenosse"}
+  - {sr: "0.831.109.314.12", short: VV-314.12-1955, doc_type: treaty, cc: "1955/769_790_799", note: "Verwaltungsvereinbarung vom 23. Juni 1955 betreffend die Durchführung des zwischen der Schweiz und dem Königre"}
+  - {sr: "0.831.109.314.12", short: VV-314.12-1983, doc_type: treaty, cc: "1984/179_179_179", note: "Verwaltungsvereinbarung vom 10. November 1983 zur Durchführung des Abkommens vom 5. Januar 1983 zwischen der S"}
+  - {sr: "0.831.109.314.111", short: SSA-314.111-1985, doc_type: treaty, cc: "1986/1503_1503_1503", note: "Erstes Zusatzabkommen vom 18. September 1985 zum Abkommen vom 5. Januar 1983 zwischen der Schweizerischen Eidg"}
+  - {sr: "0.831.109.314.112", short: SSA-314.112-1996, doc_type: treaty, cc: "2000/414", note: "Zweites Zusatzabkommen vom 11. April 1996 zum Abkommen vom 5. Januar 1983 zwischen der Schweizerischen Eidgeno"}
+  - {sr: "0.831.109.332.1", short: SSA-332.1-1959, doc_type: treaty, cc: "1960/795_835_819", note: "Abkommen vom 21. September 1959 zwischen der Schweiz und Spanien über Soziale Sicherheit (mit Schlussprotokoll"}
+  - {sr: "0.831.109.332.2", short: SSA-332.2-1969, doc_type: treaty, cc: "1970/953_952_952", note: "Abkommen vom 13. Oktober 1969 zwischen der Schweizerischen Eidgenossenschaft und Spanien über Soziale Sicherhe"}
+  - {sr: "0.831.109.332.12", short: VV-332.12-1960, doc_type: treaty, cc: "1960/806_847_831", note: "Verwaltungsvereinbarung vom 25. Juni 1960 betreffend die Durchführung des zwischen der Schweiz und Spanien unt"}
+  - {sr: "0.831.109.332.21", short: VV-332.21-1971, doc_type: treaty, cc: "1976/576_577_577", note: "Verwaltungsvereinbarung vom 27. Oktober 1971 über die Durchführung des Abkommens zwischen der Schweiz und Span"}
+  - {sr: "0.831.109.332.21", short: VV-332.21-1990, doc_type: treaty, cc: "1990/1273_1273_1273", note: "Verwaltungsvereinbarung vom 19. April 1990 zur Durchführung des Abkommens über Soziale Sicherheit vom 13. Okto"}
+  - {sr: "0.831.109.336.1", short: SSA-336.1-1968, doc_type: treaty, cc: "1968/1617_1664_1582", note: "Notenwechsel vom 27. Juni 1968 zwischen dem Eidgenössischen Politischen Departement und der Botschaft der Vere"}
+  - {sr: "0.831.109.336.1", short: SSA-336.1-1979, doc_type: treaty, cc: "1980/1671_1671_1671", note: "Abkommen vom 18. Juli 1979 zwischen der Schweizerischen Eidgenossenschaft und den Vereinigten Staaten von Amer"}
+  - {sr: "0.831.109.336.1", short: SSA-336.1-2012, doc_type: treaty, cc: "2014/381", note: "Abkommen vom 3. Dezember 2012 zwischen der Schweizerischen Eidgenossenschaft und den Vereinigten Staaten von A"}
+  - {sr: "0.831.109.336.11", short: VV-336.11-1979, doc_type: treaty, cc: "1980/1684_1684_1684", note: "Verwaltungsvereinbarung vom 20. Dezember 1979 zur Durchführung des Abkommens vom 18. Juli 1979 zwischen der Sc"}
+  - {sr: "0.831.109.336.11", short: VV-336.11-2012, doc_type: treaty, cc: "2014/382", note: "Verwaltungsvereinbarung vom 3. Dezember 2012 zur Durchführung des Abkommens zwischen der Schweizerischen Eidge"}
+  - {sr: "0.831.109.345.1", short: SSA-345.1-1985, doc_type: treaty, cc: "1986/1538_1538_1538", note: "Abkommen vom 28. Juni 1985 zwischen der Schweizerischen Eidgenossenschaft und der Republik Finnland über Sozia"}
+  - {sr: "0.831.109.345.11", short: VV-345.11-1985, doc_type: treaty, cc: "1986/1556_1556_1556", note: "Verwaltungsvereinbarung vom 28. Juni 1985 zur Durchführung des Abkommens zwischen der Schweizerischen Eidgenos"}
+  - {sr: "0.831.109.349.1", short: SSA-349.1-1949, doc_type: treaty, cc: "1950/1133_1164_1138", note: "Abkommen vom 9. Juli 1949 zwischen der Schweiz und Frankreich über die Alters- und Hinterlassenenversicherung"}
+  - {sr: "0.831.109.349.1", short: SSA-349.1-1975, doc_type: treaty, cc: "1976/2061_2061_2061", note: "Abkommen vom 3. Juli 1975 zwischen der Schweizerischen Eidgenossenschaft und der Französischen Republik über S"}
+  - {sr: "0.831.109.349.10", short: SSA-349.10-1949, doc_type: treaty, cc: "1950/1140_1171_1145", note: "Generalprotokoll vom 9. Juli 1949 zum Abkommen zwischen der Schweiz und Frankreich über die Alters- und Hinter"}
+  - {sr: "0.831.109.349.10", short: SSA-349.10-1975, doc_type: treaty, cc: "1976/2083_2083_2083", note: "Sonderprotokoll vom 3. Juli 1975 betreffend die beitragslosen Leistungen der Alters, Hinterlassenen und Invali"}
+  - {sr: "0.831.109.349.12", short: SSA-349.12-1957, doc_type: treaty, cc: "1957/629_633_653", note: "Protokoll Nr. 2 vom 1. Juni 1957 betreffend die Altershilfe der französischen Gesetzgebung"}
+  - {sr: "0.831.109.349.12", short: VV-349.12-1976, doc_type: treaty, cc: "1977/1667_1667_1667", note: "Verwaltungsvereinbarung vom 3. Dezember 1976 zur Durchführung des Abkommens zwischen der Schweizerischen Eidge"}
+  - {sr: "0.831.109.349.13", short: SSA-349.13-1958, doc_type: treaty, cc: "1958/322_328_334", note: "Protokoll Nr.3 vom 15. April 1958 über die zusätzliche Beihilfe gemäss dem französischen Gesetz vom 30. Juni 1"}
+  - {sr: "0.831.109.349.101", short: SSA-349.101-1953, doc_type: treaty, cc: "1953/99_99_99", note: "Zusatz vom 5. Februar 1953 zum Generalprotokoll betreffend das Abkommen zwischen der Schweiz und Frankreich üb"}
+  - {sr: "0.831.109.367.1", short: SSA-367.1-1968, doc_type: treaty, cc: "1969/253_260_260", note: "Abkommen vom 21. Februar 1968 zwischen der Schweiz und dem Vereinigten Königreich von Grossbritannien und Nord"}
+  - {sr: "0.831.109.367.2", short: SSA-367.2-2021, doc_type: treaty, cc: "2021/818", note: "Abkommen vom 9. September 2021 zur Koordinierung der sozialen Sicherheit zwischen der Schweizerischen Eidgenos"}
+  - {sr: "0.831.109.372.1", short: SSA-372.1-1973, doc_type: treaty, cc: "1974/1682_1683_1683", note: "Abkommen vom 1. Juni 1973 zwischen der Schweizerischen Eidgenossenschaft und dem Königreich Griechenland über "}
+  - {sr: "0.831.109.372.11", short: VV-372.11-1980, doc_type: treaty, cc: "1981/184_184_184", note: "Verwaltungsvereinbarung vom 24. Oktober 1980 zur Durchführung des Abkommens vom 1. Juni 1973 zwischen der Schw"}
+  - {sr: "0.831.109.418.1", short: SSA-418.1-1996, doc_type: treaty, cc: "2000/196", note: "Abkommen vom 4. Juni 1996 zwischen der Schweizerischen Eidgenossenschaft und der Republik Ungarn über Soziale "}
+  - {sr: "0.831.109.418.11", short: VV-418.11-1998, doc_type: treaty, cc: "2000/197", note: "Verwaltungsvereinbarung vom 20. Februar 1998 zur Durchführung des Abkommens vom 4. Juni 1996 zwischen der Schw"}
+  - {sr: "0.831.109.423.1", short: SSA-423.1-2009, doc_type: treaty, cc: "2011/227", note: "Abkommen vom 3. September 2009 zwischen der Schweizerischen Eidgenossenschaft und der Republik Indien über soz"}
+  - {sr: "0.831.109.441.1", short: SSA-441.1-1997, doc_type: treaty, cc: "2000/372", note: "Abkommen vom 11. Dezember 1997 zwischen der Schweizerischen Eidgenossenschaft und Irland über Soziale Sicherhe"}
+  - {sr: "0.831.109.441.11", short: VV-441.11-2000, doc_type: treaty, cc: "2001/400", note: "Verwaltungsvereinbarung vom 12. Mai 2000 zur Durchführung des Abkommens vom 11. Dezember 1997 zwischen der Sch"}
+  - {sr: "0.831.109.449.1", short: SSA-449.1-1984, doc_type: treaty, cc: "1985/1351_1351_1351", note: "Abkommen vom 23. März 1984 zwischen der Schweizerischen Eidgenossenschaft und dem Staat Israel über Soziale Si"}
+  - {sr: "0.831.109.449.11", short: VV-449.11-1985, doc_type: treaty, cc: "1985/1795_1795_1795", note: "Verwaltungsvereinbarung vom 18. September 1985 zur Durchführung des Abkommens vom 23. März 1984 zwischen der S"}
+  - {sr: "0.831.109.454.1", short: SSA-454.1-1951, doc_type: treaty, cc: "1954/243_250_134", note: "Abkommen vom 17. Oktober 1951 zwischen der Schweiz und Italien über Sozialversicherung (mit Schlussprotokoll)"}
+  - {sr: "0.831.109.454.2", short: SSA-454.2-1962, doc_type: treaty, cc: "1964/727_730_739", note: "Abkommen vom 14. Dezember 1962 zwischen der Schweizerischen Eidgenossenschaft und der Italienischen Republik ü"}
+  - {sr: "0.831.109.454.21", short: SSA-454.21-1969, doc_type: treaty, cc: "1973/1185_1185_1185", note: "Zusatzvereinbarung vom 4. Juli 1969 zum Abkommen zwischen der Schweizerischen Eidgenossenschaft und der Italie"}
+  - {sr: "0.831.109.454.22", short: SSA-454.22-1963, doc_type: treaty, cc: "1964/743_745_756", note: "Zusatzabkommen vom 18. Dezember 1963 zum Abkommen zwischen der Schweizerischen Eidgenossenschaft und der Itali"}
+  - {sr: "0.831.109.454.23", short: VV-454.23-1963, doc_type: treaty, cc: "1964/747_748_760", note: "Verwaltungsvereinbarung vom 18. Dezember 1963 betreffend die Durchführung des Abkommens zwischen der Schweizer"}
+  - {sr: "0.831.109.454.24", short: SSA-454.24-1980, doc_type: treaty, cc: "1982/98_98_98", note: "Zweite Zusatzvereinbarung vom 2. April 1980 zum Abkommen vom 14. Dezember 1962 zwischen der Schweizerischen Ei"}
+  - {sr: "0.831.109.454.211", short: SSA-454.211-1974, doc_type: treaty, cc: "1974/945_945_945", note: "Zusatzprotokoll vom 25. Februar 1974 zur Zusatzvereinbarung vom 4. Juli 1969 zum Abkommen zwischen der Schweiz"}
+  - {sr: "0.831.109.454.212", short: VV-454.212-1974, doc_type: treaty, cc: "1975/1463_1463_1463", note: "Verwaltungsvereinbarung vom 25. Februar 1974 über die Durchführung der Zusatzvereinbarung vom 4. Juli 1969 zum"}
+  - {sr: "0.831.109.454.241", short: VV-454.241-1982, doc_type: treaty, cc: "1982/547_547_547", note: "Verwaltungsvereinbarung vom 30. Januar 1982 über die Durchführung der Zweiten Zusatzvereinbarung über Soziale "}
+  - {sr: "0.831.109.463.1", short: SSA-463.1-2010, doc_type: treaty, cc: "2012/228", note: "Abkommen vom 22. Oktober 2010 zwischen der Schweizerischen Eidgenossenschaft und Japan über soziale Sicherheit"}
+  - {sr: "0.831.109.463.11", short: VV-463.11-2011, doc_type: treaty, cc: "2021/126", note: "Verwaltungsvereinbarung vom 30. Juni 2011 zur Durchführung des Abkommens zwischen der Schweizerischen Eidgenos"}
+  - {sr: "0.831.109.475.1", short: SSA-475.1-2018, doc_type: treaty, cc: "2019/485", note: "Abkommen vom 8. Juni 2018 zwischen der Schweizerischen Eidgenossenschaft und der Republik Kosovo über soziale "}
+  - {sr: "0.831.109.475.11", short: VV-475.11-2018, doc_type: treaty, cc: "2019/486", note: "Verwaltungsvereinbarung vom 8. Juni 2018 zur Durchführung des Abkommens zwischen der Schweizerischen Eidgenoss"}
+  - {sr: "0.831.109.514.1", short: SSA-514.1-1965, doc_type: treaty, cc: "1966/1227_1272_1265", note: "Abkommen vom 3. September 1965 zwischen der Schweizerischen Eidgenossenschaft und dem Fürstentum Liechtenstein"}
+  - {sr: "0.831.109.514.1", short: SSA-514.1-1989, doc_type: treaty, cc: "1990/638_638_638", note: "Abkommen vom 8. März 1989 zwischen der Schweizerischen Eidgenossenschaft und dem Fürstentum Liechtenstein über"}
+  - {sr: "0.831.109.514.11", short: SSA-514.11-1996, doc_type: treaty, cc: "1997/1570_1570_1570", note: "Erstes Zusatzabkommen vom 9. Februar 1996 zum Abkommen vom 8. März 1989 zwischen der Schweizerischen Eidgenoss"}
+  - {sr: "0.831.109.514.12", short: VV-514.12-1967, doc_type: treaty, cc: "1968/376_400_399", note: "Verwaltungsvereinbarung vom 31. Januar 1967 betreffend die Durchführung des Abkommens zwischen der Schweizeris"}
+  - {sr: "0.831.109.514.12", short: VV-514.12-1990, doc_type: treaty, cc: "1990/656_656_656", note: "Verwaltungsvereinbarung vom 16. März 1990 zur Durchführung des Abkommens zwischen der Schweizerischen Eidgenos"}
+  - {sr: "0.831.109.514.13", short: SSA-514.13-2000, doc_type: treaty, cc: "2002/661", note: "Zweites Zusatzabkommen vom 29. November 2000 zum Abkommen vom 8. März 1989 zwischen der Schweizerischen Eidgen"}
+  - {sr: "0.831.109.518.1", short: SSA-518.1-1955, doc_type: treaty, cc: "1957/283_282_293", note: "Abkommen vom 14. November 1955 zwischen der Schweizerischen Eidgenossenschaft und dem Grossherzogtum Luxemburg"}
+  - {sr: "0.831.109.518.2", short: SSA-518.2-1967, doc_type: treaty, cc: "1969/411_419_417", note: "Abkommen vom 3. Juni 1967 zwischen der Schweizerischen Eidgenossenschaft und dem Grossherzogtum Luxemburg über"}
+  - {sr: "0.831.109.518.12", short: VV-518.12-1957, doc_type: treaty, cc: "1957/295_294_306", note: "Verwaltungsvereinbarung vom 27. Februar 1957 betreffend die Durchführung des zwischen der Schweiz und dem Gros"}
+  - {sr: "0.831.109.518.21", short: VV-518.21-1970, doc_type: treaty, cc: "1979/651_651_651", note: "Verwaltungsvereinbarung vom 17. Februar 1970 zur Durchführung des Abkommens vom 3. Juni 1967 zwischen der Schw"}
+  - {sr: "0.831.109.520.1", short: SSA-520.1-1999, doc_type: treaty, cc: "2002/568", note: "Abkommen vom 9. Dezember 1999 zwischen der Schweizerischen Eidgenossenschaft und der Republik Mazedonien über "}
+  - {sr: "0.831.109.573.1", short: SSA-573.1-2007, doc_type: treaty, cc: "2008/256", note: "Notenaustausch vom 29. Juni/10. Juli 2007 zwischen der Schweiz und Montenegro zur Bestätigung der Weitergeltun"}
+  - {sr: "0.831.109.573.1", short: SSA-573.1-2010, doc_type: treaty, cc: "2019/19", note: "Abkommen vom 7. Oktober 2010 zwischen der Schweizerischen Eidgenossenschaft und Montenegro über soziale Sicher"}
+  - {sr: "0.831.109.573.11", short: VV-573.11-2010, doc_type: treaty, cc: "2019/20", note: "Verwaltungsvereinbarung vom 7. Oktober 2010 zur Durchführung des Abkommens zwischen der Schweizerischen Eidgen"}
+  - {sr: "0.831.109.573.12", short: SSA-573.12-2007, doc_type: treaty, cc: "2008/257", note: "Notenaustausch vom 29. Juni/10. Juli 2007 zwischen der Schweiz und Montenegro zur Bestätigung der Weitergeltun"}
+  - {sr: "0.831.109.598.1", short: SSA-598.1-1979, doc_type: treaty, cc: "1980/1841_1841_1841", note: "Abkommen vom 21. Februar 1979 zwischen der Schweizerischen Eidgenossenschaft und dem Königreich Norwegen über "}
+  - {sr: "0.831.109.598.12", short: VV-598.12-1980, doc_type: treaty, cc: "1980/1859_1859_1859", note: "Verwaltungsvereinbarung vom 22. September 1980 zur Durchführung des Abkommens vom 21. Februar 1979 zwischen de"}
+  - {sr: "0.831.109.636.1", short: SSA-636.1-1958, doc_type: treaty, cc: "1958/1019_1061_1065", note: "Abkommen vom 28. März 1958 zwischen der Schweizerischen Eidgenossenschaft und dem Königreich der Niederlande ü"}
+  - {sr: "0.831.109.636.2", short: SSA-636.2-1970, doc_type: treaty, cc: "1971/1037_1039_1038", note: "Abkommen vom 27. Mai 1970 zwischen der Schweizerischen Eidgenossenschaft und dem Königreich der Niederlande üb"}
+  - {sr: "0.831.109.636.11", short: SSA-636.11-1960, doc_type: treaty, cc: "1960/1237_1294_1288", note: "Zusatzvereinbarung vom 14. Oktober 1960 zum Abkommen vom 28. März 1958 zwischen der Schweizerischen Eidgenosse"}
+  - {sr: "0.831.109.636.12", short: VV-636.12-1958, doc_type: treaty, cc: "1958/1031_1074_1078", note: "Verwaltungsvereinbarung vom 28. März/3. Juni 1958 betreffend die Durchführung des zwischen der Schweizerischen"}
+  - {sr: "0.831.109.636.21", short: VV-636.21-1970, doc_type: treaty, cc: "1975/1915_1915_1915", note: "Verwaltungsvereinbarung vom 29. Mai 1970 über die Durchführung des Abkommens vom 27. Mai 1970 zwischen der Sch"}
+  - {sr: "0.831.109.645.1", short: SSA-645.1-2001, doc_type: treaty, cc: "2004/143", note: "Abkommen vom 17. September 2001 zwischen der Schweizerischen Eidgenossenschaft und der Republik der Philippine"}
+  - {sr: "0.831.109.645.11", short: VV-645.11-2001, doc_type: treaty, cc: "2005/37", note: "Verwaltungsvereinbarung vom 17. September 2001 zur Durchführung des Abkommens vom 17. September 2001 zwischen "}
+  - {sr: "0.831.109.654.1", short: SSA-654.1-1975, doc_type: treaty, cc: "1977/291_291_291", note: "Abkommen vom 11. September 1975 zwischen der Schweizerischen Eidgenossenschaft und Portugal über Soziale Siche"}
+  - {sr: "0.831.109.654.11", short: SSA-654.11-1994, doc_type: treaty, cc: "1996/949_949_949", note: "Zusatzabkommen vom 11. Mai 1994 zum Abkommen über Soziale Sicherheit zwischen der Schweiz und Portugal"}
+  - {sr: "0.831.109.654.12", short: VV-654.12-1976, doc_type: treaty, cc: "1977/2208_2208_2208", note: "Verwaltungsvereinbarung vom 24. September 1976 zur Durchführung des Abkommens zwischen der Schweiz und Portuga"}
+  - {sr: "0.831.109.672.1", short: SSA-672.1-1981, doc_type: treaty, cc: "1983/220_220_220", note: "Briefwechsel vom 16. Dezember 1981 über die Soziale Sicherheit zwischen der Schweiz und der Republik San Marin"}
+  - {sr: "0.831.109.682.1", short: SSA-682.1-2010, doc_type: treaty, cc: "2019/21", note: "Abkommen vom 11. Oktober 2010 zwischen der Schweizerischen Eidgenossenschaft und der Republik Serbien über soz"}
+  - {sr: "0.831.109.682.11", short: VV-682.11-2010, doc_type: treaty, cc: "2019/33", note: "Verwaltungsvereinbarung vom 11. Oktober 2010 zur Durchführung des Abkommens zwischen der Schweizerischen Eidge"}
+  - {sr: "0.831.109.690.1", short: SSA-690.1-1996, doc_type: treaty, cc: "1998/2182_2182_2182", note: "Abkommen vom 7. Juni 1996 zwischen der Schweizerischen Eidgenossenschaft und der Slowakischen Republik über So"}
+  - {sr: "0.831.109.690.12", short: VV-690.12-1997, doc_type: treaty, cc: "1998/2195_2195_2195", note: "Verwaltungsvereinbarung vom 11. Dezember 1997 zur Durchführung des Abkommens vom 7. Juni 1996 zwischen der Sch"}
+  - {sr: "0.831.109.691.1", short: SSA-691.1-1996, doc_type: treaty, cc: "1998/2237_2237_2237", note: "Abkommen vom 10. April 1996 zwischen der Schweizerischen Eidgenossenschaft und der Republik Slowenien über Soz"}
+  - {sr: "0.831.109.691.12", short: VV-691.12-1997, doc_type: treaty, cc: "1998/2253_2252_2252", note: "Verwaltungsvereinbarung vom 4. September 1997 zur Durchführung des Abkommens vom 10. April 1996 zwischen der S"}
+  - {sr: "0.831.109.714.1", short: SSA-714.1-1954, doc_type: treaty, cc: "1955/758_780_788", note: "Abkommen vom 17. Dezember 1954 zwischen der Schweizerischen Eidgenossenschaft und dem Königreich Schweden über"}
+  - {sr: "0.831.109.714.1", short: SSA-714.1-1978, doc_type: treaty, cc: "1980/224_224_224", note: "Abkommen vom 20. Oktober 1978 zwischen der Schweizerischen Eidgenossenschaft und dem Königreich Schweden über "}
+  - {sr: "0.831.109.714.12", short: VV-714.12-1978, doc_type: treaty, cc: "1980/239_239_239", note: "Verwaltungsvereinbarung vom 20. Oktober 1978 über die Durchführung des Abkommens zwischen der Schweizerischen "}
+  - {sr: "0.831.109.741.1", short: SSA-741.1-1959, doc_type: treaty, cc: "1959/1709_1767_1771", note: "Abkommen vom 4. Juni 1959 zwischen der Schweizerischen Eidgenossenschaft und der Tschechoslowakischen Republik"}
+  - {sr: "0.831.109.741.12", short: VV-741.12-1959, doc_type: treaty, cc: "1959/1720_1780_1783", note: "Verwaltungsvereinbarung vom 10. September 1959 betreffend die Durchführung des Abkommens zwischen der Schweize"}
+  - {sr: "0.831.109.743.1", short: SSA-743.1-1996, doc_type: treaty, cc: "1998/2202_2202_2202", note: "Abkommen vom 10. Juni 1996 zwischen der Schweizerischen Eidgenossenschaft und der Tschechischen Republik über "}
+  - {sr: "0.831.109.743.12", short: VV-743.12-1997, doc_type: treaty, cc: "1998/2215_2214_2214", note: "Verwaltungsvereinbarung vom 20. Oktober 1997 zur Durchführung des Abkommens vom 10. Juni 1996 zwischen der Sch"}
+  - {sr: "0.831.109.758.1", short: SSA-758.1-2019, doc_type: treaty, cc: "2022/522", note: "Abkommen vom 25. März 2019 zwischen der Schweizerischen Eidgenossenschaft und der Republik Tunesien über sozia"}
+  - {sr: "0.831.109.758.11", short: VV-758.11-2019, doc_type: treaty, cc: "2022/523", note: "Verwaltungsvereinbarung vom 25. März 2019 zur Durchführung des Abkommens zwischen der Schweizerischen Eidgenos"}
+  - {sr: "0.831.109.763.1", short: SSA-763.1-1969, doc_type: treaty, cc: "1971/1767_1772_1772", note: "Abkommen vom 1. Mai 1969 zwischen der Schweiz und der Republik Türkei über Soziale Sicherheit (mit Schlussprot"}
+  - {sr: "0.831.109.763.11", short: VV-763.11-1970, doc_type: treaty, cc: "1976/590_591_591", note: "Verwaltungsvereinbarung vom 14. Januar 1970 über die Durchführung des Abkommens zwischen der Schweiz und der R"}
+  - {sr: "0.831.109.776.1", short: SSA-776.1-2013, doc_type: treaty, cc: "2015/174", note: "Abkommen vom 11. April 2013 zwischen der Schweizerischen Eidgenossenschaft und der Republik Östlich des Urugua"}
+  - {sr: "0.831.109.776.11", short: VV-776.11-2015, doc_type: treaty, cc: "2015/175", note: "Verwaltungsvereinbarung vom 19. Februar 2015 zur Durchführung des Abkommens zwischen der Schweizerischen Eidge"}
+  - {sr: "0.831.109.818.1", short: SSA-818.1-1962, doc_type: treaty, cc: "1964/161_157_157", note: "Abkommen vom 8. Juni 1962 zwischen der Schweizerischen Eidgenossenschaft und der Föderativen Volksrepublik Jug"}
+  - {sr: "0.831.109.818.12", short: VV-818.12-1963, doc_type: treaty, cc: "1964/175_171_171", note: "Verwaltungsvereinbarung vom 5. Juli 1963 betreffend die Durchführung des Abkommens zwischen der Schweizerische"}
+
+  # ---- Additions 2026-11-10 (phase 3 RAG corpus, PLAN.md step 1). ELIs found via SPARQL (jolux:historicalLegalId). ----
+  - {sr: "837.0",            short: AVIG,       doc_type: statute,   cc: "1982/2184_2184_2184"}
+  - {sr: "837.02",           short: AVIV,       doc_type: ordinance, cc: "1983/1205_1205_1205"}
+  - {sr: "834.1",            short: EOG,        doc_type: statute,   cc: "1952/1021_1046_1050"}
+  - {sr: "834.11",           short: EOV,        doc_type: ordinance, cc: "2005/187"}
+  - {sr: "834.11",           short: EOV-1959,   doc_type: ordinance, cc: "1959/2143_2209_2240", note: "predecessor, in force until 2005-06-30"}
+  - {sr: "836.2",            short: FamZG,      doc_type: statute,   cc: "2008/51"}
+  - {sr: "836.21",           short: FamZV,      doc_type: ordinance, cc: "2008/52"}
+  - {sr: "836.1",            short: FLG,        doc_type: statute,   cc: "1952/823_843_839"}
+  - {sr: "836.11",           short: FLV,        doc_type: ordinance, cc: "1952/896_916_912"}
+  - {sr: "833.11",           short: MVV,        doc_type: ordinance, cc: "1993/3080_3080_3080"}
+  - {sr: "221.229.1",        short: VVG,        doc_type: statute,   cc: "24/719_735_717"}
+  - {sr: "832.10",           short: KVG,        doc_type: statute,   cc: "1995/1328_1328_1328"}
+  - {sr: "832.102",          short: KVV,        doc_type: ordinance, cc: "1995/3867_3867_3867"}
+  - {sr: "831.232.21",       short: GgV,        doc_type: ordinance, cc: "1986/46_46_46",    note: "repealed 2022-01-01, list moved to GgV-EDI"}
+  - {sr: "831.232.211",      short: GgV-EDI,    doc_type: ordinance, cc: "2021/708",         note: "list of congenital disorders (annex)"}
